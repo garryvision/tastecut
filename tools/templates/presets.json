@@ -1,0 +1,613 @@
+{
+ "statuts": {
+  "propose": "déduit des montages déjà faits, pas encore validé comme preset par le créateur",
+  "valide": "confirmé par le créateur comme preset",
+  "a_tester": "idée sans montage validé",
+  "a_coder": "demande du code dans build_edit.py"
+ },
+ "mises_en_page": {
+  "plein-16-9": {
+   "statut": "valide",
+   "note": "image entière en 16:9"
+  },
+  "plein-9-16": {
+   "statut": "valide",
+   "note": "recadrage vérifié par plan, sujet entier"
+  },
+  "16-9-dans-9-16": {
+   "statut": "valide",
+   "note": "image entière sur bandes noires (réaction TouchDesigner)"
+  },
+  "carnet-coins": {
+   "statut": "valide",
+   "note": "légendes fixes aux coins, quelques mots"
+  },
+  "capsule": {
+   "statut": "a_tester",
+   "note": "trois 16:9 empilés dans le 9:16 ; voir la Charte"
+  },
+  "fond-blanc-cartel": {
+   "statut": "a_coder",
+   "note": "16:9 sur fond blanc avec cartel"
+  }
+ },
+ "presets": [
+  {
+   "id": "parole-forte",
+   "nom": "Phrase forte face caméra",
+   "etage": "découverte ou relation",
+   "statut": "valide",
+   "quand": "une phrase ou un propos qui tient seul, dit à la caméra, sans besoin de contexte",
+   "a_verifier": "se comprendre sans ce qui précède ; visage net ; écouter la prise",
+   "mises_en_page": [
+    "plein-9-16",
+    "plein-16-9"
+   ],
+   "plans": [
+    1,
+    18
+   ],
+   "duree_s": [
+    15,
+    60
+   ],
+   "structure": [
+    "la phrase qui accroche d'abord",
+    "le développement sans temps mort",
+    "fin sur la dernière idée"
+   ],
+   "regles": [
+    "question ou affirmation complète en ouverture, jamais une réponse à une idée coupée",
+    "peu de coupes si la prise tient"
+   ],
+   "variantes": [
+    {
+     "id": "prise-de-position",
+     "statut": "a_tester",
+     "quand": "une opinion sur l'art, ou une question que le public se pose",
+     "structure": [
+      "question",
+      "thèse",
+      "exemple, œuvre en insert"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recit-voix-sur-gestes",
+   "nom": "Récit, la voix passe sur les gestes",
+   "etage": "relation",
+   "statut": "valide",
+   "quand": "un propos réfléchi et des images du même moment qui le montrent",
+   "a_verifier": "les images montrent bien ce qui est dit",
+   "mises_en_page": [
+    "plein-16-9",
+    "plein-9-16"
+   ],
+   "plans": [
+    6,
+    14
+   ],
+   "duree_s": [
+    26,
+    46
+   ],
+   "structure": [
+    "voir la personne parler",
+    "la voix continue sur les gestes",
+    "retour à l'œuvre ou au visage"
+   ],
+   "regles": [
+    "voix off en L",
+    "pas d'accéléré sous un propos réfléchi"
+   ]
+  },
+  {
+   "id": "revelation",
+   "nom": "Geste puis résultat",
+   "etage": "découverte",
+   "statut": "valide",
+   "quand": "un geste court qui transforme visiblement quelque chose",
+   "a_verifier": "le résultat se lit à taille téléphone",
+   "mises_en_page": [
+    "plein-16-9",
+    "plein-9-16"
+   ],
+   "plans": [
+    1,
+    6
+   ],
+   "duree_s": [
+    6,
+    15
+   ],
+   "structure": [
+    "le geste dès la première image",
+    "le résultat",
+    "fin juste après"
+   ],
+   "regles": [
+    "couper le temps mort entre deux gestes, jamais dans un geste",
+    "boucle si le raccord fonctionne",
+    "au plus 30 % du contenu"
+   ],
+   "variantes": [
+    {
+     "id": "preuve-puis-revelation",
+     "statut": "a_tester",
+     "quand": "une affirmation vérifiable : heures passées, couches, contrainte",
+     "structure": [
+      "la promesse en texte",
+      "les preuves",
+      "l'œuvre"
+     ],
+     "duree_s": [
+      10,
+      30
+     ],
+     "plans": [
+      3,
+      10
+     ],
+     "regles": [
+      "preuve dite face caméra : la phrase entière, puis un mot épais plein écran sur sa fin (« ÉPUISÉ », demande du créateur le 12 novembre 2026, `impacts` dans plan.json)"
+     ]
+    },
+    {
+     "id": "avant-apres",
+     "statut": "a_tester",
+     "quand": "deux états filmés sous le même angle, ou une œuvre ancienne et une récente",
+     "structure": [
+      "avant",
+      "raccord sur la forme ou la couleur",
+      "après"
+     ]
+    },
+    {
+     "id": "boucle",
+     "statut": "a_tester",
+     "quand": "une fin qui peut rejoindre le début",
+     "structure": [
+      "coupe cachée par une main ou un objet",
+      "son et image qui se raccordent"
+     ]
+    },
+    {
+     "id": "geste-continu-reactions",
+     "statut": "a_tester",
+     "quand": "un geste satisfaisant filmé en plan fixe, suivi des réactions des personnes présentes",
+     "structure": [
+      "un geste préparatoire court sur la même œuvre (scotch arraché, posé)",
+      "le déclencheur",
+      "le geste et les réactions en un seul plan, sans coupe",
+      "résultat"
+     ],
+     "duree_s": [
+      25,
+      40
+     ],
+     "plans": [
+      3,
+      6
+     ],
+     "regles": [
+      "ne pas découper le geste satisfaisant en morceaux : le garder en continu, avec un lent recul du geste vers les réactions (le créateur, 13 décembre 2026 : « de 2mn02 à 2mn28 c'est assez satisfaisant »)",
+      "l'ouverture montre la même œuvre, jamais celle d'un autre (« même pas la même œuvre »)",
+      "un ami présent : recadrer pour le garder à l'image chaque fois qu'il entre dans le champ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fabrication",
+   "nom": "Étapes d'une œuvre",
+   "etage": "relation",
+   "statut": "valide",
+   "quand": "plusieurs étapes visibles d'une même œuvre",
+   "a_verifier": "progression réelle, même œuvre, ordre honnête",
+   "mises_en_page": [
+    "plein-16-9",
+    "plein-9-16"
+   ],
+   "plans": [
+    5,
+    12
+   ],
+   "duree_s": [
+    20,
+    30
+   ],
+   "structure": [
+    "ouverture sur un geste",
+    "étapes dans l'ordre",
+    "fin de 2 s au plus si l'image est fixe"
+   ],
+   "regles": [
+    "sans œuvre finie, ne pas laisser croire qu'une étape est l'œuvre",
+    "séance longue filmée en plan fixe : série de plans rapides dans le même cadre, sans zoom, qui le montrent travailler à différents endroits de l'œuvre"
+   ],
+   "variantes": [
+    {
+     "id": "plan-socle",
+     "statut": "a_tester",
+     "quand": "un plan long où le créateur chante ou danse sur la musique de la pièce, et des gestes de la même séance filmés autour",
+     "structure": [
+      "le plan socle avec son son, assez long pour qu'on le voie s'amuser",
+      "plans muets du geste posés dessus pendant que la musique du socle continue",
+      "retour au socle pour finir"
+     ],
+     "regles": [
+      "idée du créateur du 13 décembre 2026 (3 juillet, 0025 6:18-7:50) ; à tester, aucun montage encore",
+      "musique de la pièce gardée telle quelle, rien d'ajouté (règle 15) ; les inserts sont muets et de la même séance",
+      "droits : la musique peut faire couper le son ou bloquer la vidéo, risque nommé par le créateur ; la publication reste sa décision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "observation-matiere",
+   "nom": "Observation de matière",
+   "etage": "découverte",
+   "statut": "valide",
+   "quand": "un détail ou une matière qui suffit à regarder, sans parole utile",
+   "a_verifier": "net sur tout le plan",
+   "mises_en_page": [
+    "carnet-coins",
+    "plein-9-16"
+   ],
+   "plans": [
+    1,
+    2
+   ],
+   "duree_s": [
+    15,
+    20
+   ],
+   "structure": [
+    "un plan continu",
+    "quelques mots par coin"
+   ],
+   "regles": [
+    "sans ombre ni halo sur le texte",
+    "légendes : blanc par défaut ; sur image claire, gris #555555 plutôt que noir, jugé « trop marqué »",
+    "si aucun gros plan stable ne tient 15 s, deux plans nets de 13-14 s valent mieux qu'un troisième plan faible (texture-resine, validée à 13,6 s)",
+    "entre deux gros plans à la main, fondu enchaîné d'environ 0,8 s plutôt qu'une coupe franche, jugée « pas fluide du tout »"
+   ],
+   "variantes": [
+    {
+     "id": "contemplation-cinematique",
+     "statut": "a_tester",
+     "quand": "de très beaux plans de paysage ou de lumière, sans parole, qui tiennent seuls",
+     "structure": [
+      "meilleurs plans seulement, longs et stables",
+      "musique ajoutée par le créateur sur Instagram",
+      "plans de 2,6 à 5 s, 3,4 s en moyenne : 4,9 s jugé trop long, 2,6 s avec des plans de 1,3 s jugé trop rapide",
+      "titre minimaliste mot par mot, liseré blanc de 18 px, flashs de pellicule sur quelques coupes, phrases courtes des rushs de la journée"
+     ],
+     "duree_s": [
+      20,
+      35
+     ]
+    },
+    {
+     "id": "son-seul",
+     "statut": "a_tester",
+     "quand": "un geste au son riche : scotch, bombe, ponçage",
+     "structure": [
+      "gros plan",
+      "aucune parole ni musique"
+     ],
+     "duree_s": [
+      7,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "journee-dynamique",
+   "nom": "Journée ou période dynamique",
+   "etage": "relation",
+   "statut": "valide",
+   "quand": "plusieurs tâches différentes sur une journée ou un moment de vie, avec quelques phrases dites",
+   "a_verifier": "œuvre ou matière à l'image et titre d'enjeu lisible avant 3 s ; geste qui produit l'œuvre et fin visible ; ordre réel de la journée ; rendu publié en 9:16",
+   "mises_en_page": [
+    "plein-9-16"
+   ],
+   "plans": [
+    13,
+    30
+   ],
+   "duree_s": [
+    40,
+    60
+   ],
+   "structure": [
+    "dans les 3 premières secondes : l'œuvre ou la matière à l'image, et un enjeu dit et écrit en gros titre fixe dans le tiers haut (question ou doute, ex. « Deux heures de résine : est-ce que ça va prendre ? »)",
+    "alterner plans muets rapides et quelques phrases",
+    "fin sur le résultat"
+   ],
+   "regles": [
+    "jamais d'ouverture par une annonce de programme (« aujourd'hui c'est… let's go ») : l'enjeu d'abord (test du 24/11 validé par le créateur le 25/11)",
+    "publication en Reel en 9:16 natif seulement ; le 16:9 reste possible pour l'archive, jamais publié en Reel (validé par le créateur le 25/11)",
+    "respecter l'ordre de la journée",
+    "pas de passage sans voix long ni d'accéléré large",
+    "choisir sur l'image autant que sur la parole"
+   ]
+  },
+  {
+   "id": "transformation-rapide",
+   "nom": "Transformation en coupes rapides",
+   "etage": "découverte",
+   "statut": "valide",
+   "quand": "un objet qui change d'état sur un long plan fixe, avec un début et une fin clairs",
+   "a_verifier": "l'objet reste lisible, zoomer si besoin",
+   "mises_en_page": [
+    "plein-16-9",
+    "plein-9-16"
+   ],
+   "plans": [
+    12,
+    24
+   ],
+   "duree_s": [
+    15,
+    30
+   ],
+   "structure": [
+    "l'objet avant",
+    "coupes d'un temps, rampes de vitesse",
+    "l'objet après"
+   ],
+   "regles": [
+    "plans sous 2 s",
+    "pas de musique sans le choix du créateur"
+   ]
+  },
+  {
+   "id": "reaction-ecran",
+   "nom": "Réaction puis contenu montré",
+   "etage": "relation",
+   "statut": "valide",
+   "quand": "le créateur réagit à un écran, une œuvre ou un lieu, et l'objet existe en image propre",
+   "a_verifier": "l'objet montré reste entier",
+   "mises_en_page": [
+    "16-9-dans-9-16"
+   ],
+   "plans": [
+    2,
+    4
+   ],
+   "duree_s": [
+    15,
+    25
+   ],
+   "structure": [
+    "hook face caméra",
+    "le contenu montré en entier"
+   ],
+   "regles": [
+    "pas de blanc dans le son",
+    "un écran filmé est recadré sur son contenu",
+    "réaction à un lieu : voix posée sur les plans du lieu, plein 16:9, hook sans face caméra possible (masterclass, un cas, validé le 8 novembre)"
+   ]
+  },
+  {
+   "id": "erreur-rattrapage",
+   "nom": "Erreur puis rattrapage",
+   "etage": "découverte",
+   "statut": "a_tester",
+   "quand": "un accident visible sur l'œuvre, puis sa réparation ou son acceptation",
+   "a_verifier": "l'accident se voit à l'image, sans explication",
+   "mises_en_page": [
+    "plein-16-9",
+    "plein-9-16"
+   ],
+   "plans": [
+    3,
+    12
+   ],
+   "duree_s": [
+    15,
+    45
+   ],
+   "structure": [
+    "l'accident",
+    "la décision",
+    "le résultat"
+   ],
+   "regles": [
+    "ne pas mettre en scène un accident qui n'a pas eu lieu"
+   ]
+  },
+  {
+   "id": "escalade-chute",
+   "nom": "Escalade puis chute",
+   "etage": "découverte",
+   "statut": "a_tester",
+   "quand": "une situation qui dégénère, avec un retournement drôle ou inattendu",
+   "a_verifier": "la chute change vraiment le sens de ce qui précède",
+   "mises_en_page": [
+    "plein-9-16",
+    "plein-16-9"
+   ],
+   "plans": [
+    1,
+    10
+   ],
+   "duree_s": [
+    10,
+    35
+   ],
+   "structure": [
+    "la situation",
+    "ça se complique",
+    "la chute, fin juste après"
+   ],
+   "regles": [
+    "juger sur les partages",
+    "ouvrir sur le projet et l'œuvre avant le problème : le spectateur doit savoir ce qu'on essaie de faire et sur quoi",
+    "pas de titre-question quand une phrase des rushs donne déjà le contexte",
+    "garder seulement les propos que l'image confirme : une annonce sans suite (« je vais peut-être enchaîner sur la deuxième », « finalement je ne le fais pas ») ou un problème qui ne se voit pas (compresseur) sort du montage ; l'œuvre en train de se faire porte la vidéo, la parole reste courte"
+   ]
+  },
+  {
+   "id": "serie-oeuvre",
+   "nom": "Série numérotée d'une œuvre",
+   "etage": "relation",
+   "statut": "a_tester",
+   "quand": "une œuvre longue filmée sur plusieurs sessions",
+   "a_verifier": "assez de matière pour au moins trois épisodes avec une progression visible",
+   "mises_en_page": [
+    "plein-16-9",
+    "plein-9-16"
+   ],
+   "plans": [
+    5,
+    20
+   ],
+   "duree_s": [
+    20,
+    60
+   ],
+   "structure": [
+    "rappel en une image",
+    "l'étape du jour",
+    "une question ouverte sur la suite"
+   ],
+   "regles": [
+    "chaque épisode se suffit",
+    "même mise en page d'un épisode à l'autre",
+    "définir l'arc avant le premier épisode",
+    "juger sur la rétention d'un épisode à l'autre",
+    "une seule œuvre du début à la révélation : ne pas masquer une œuvre et en révéler une autre, même datées à l'écran"
+   ]
+  },
+  {
+   "id": "oeuvre-vers-acheteur",
+   "nom": "De l'œuvre à l'acheteur",
+   "etage": "conversion",
+   "statut": "a_tester",
+   "quand": "une œuvre disponible, vendue, commandée ou exposée",
+   "a_verifier": "disponibilité et informations confirmées par le créateur",
+   "mises_en_page": [
+    "plein-16-9",
+    "plein-9-16"
+   ],
+   "plans": [
+    3,
+    12
+   ],
+   "duree_s": [
+    15,
+    40
+   ],
+   "structure": [
+    "l'œuvre",
+    "le soin ou les étapes",
+    "l'action demandée comme fin"
+   ],
+   "regles": [
+    "juger sur les messages et les demandes, pas sur les vues"
+   ],
+   "variantes": [
+    {
+     "id": "process-appel-action",
+     "statut": "a_tester",
+     "quand": "fabrication d'une œuvre disponible",
+     "structure": [
+      "étapes",
+      "« elle est disponible » comme fin"
+     ]
+    },
+    {
+     "id": "emballage-envoi",
+     "statut": "a_tester",
+     "quand": "une œuvre vendue ou expédiée",
+     "structure": [
+      "l'œuvre nue",
+      "le soin",
+      "le départ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visite-atelier",
+   "nom": "Visite d'atelier à la première personne",
+   "etage": "relation",
+   "statut": "a_tester",
+   "quand": "un atelier en place, une œuvre en cours, un plan à la main stable",
+   "a_verifier": "montrer l'atelier, pas le logement ; rien de privé dans le cadre",
+   "mises_en_page": [
+    "plein-9-16"
+   ],
+   "plans": [
+    1,
+    8
+   ],
+   "duree_s": [
+    15,
+    40
+   ],
+   "structure": [
+    "la porte",
+    "le parcours",
+    "l'œuvre"
+   ],
+   "regles": [
+    "écarter les plans instables"
+   ],
+   "variantes": [
+    {
+     "id": "lieu-d-art",
+     "statut": "a_tester",
+     "quand": "un lieu d'art visité (atelier d'un autre artiste, exposition, fondation), beaucoup de plans fixes, une réaction du créateur",
+     "duree_s": [
+      60,
+      90
+     ],
+     "structure": [
+      "où on va et pourquoi, en une phrase du créateur",
+      "le lieu qui respire : plans fixes tenus 3 à 6 s, son du lieu, le créateur ou un ami pour l'échelle",
+      "la visite dans l'ordre des lieux, quelques phrases seulement",
+      "sa réaction en conclusion, puis la sortie"
+     ],
+     "regles": [
+      "le créateur, 13 décembre 2026 : « hyper pertinente, enrichissante, avec des beaux plans, un côté un peu cinématique et surtout documentaire vlog » ; « ça apporte de l'autorité et de la trust » ; 60 à 90 s",
+      "œuvres d'un autre artiste créditées à l'écran ; visiteurs et guide sans visage en gros plan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portrait-long",
+   "nom": "Portrait documentaire long",
+   "etage": "relation",
+   "statut": "a_tester",
+   "quand": "l'idée, la fabrication et la présentation d'une même œuvre sont filmées",
+   "a_verifier": "une œuvre, une seule idée ; la fin montre l'œuvre présentée",
+   "mises_en_page": [
+    "plein-16-9"
+   ],
+   "plans": [
+    20,
+    60
+   ],
+   "duree_s": [
+    60,
+    180
+   ],
+   "structure": [
+    "accroche",
+    "contexte",
+    "fabrication",
+    "l'œuvre présentée"
+   ],
+   "regles": [
+    "registre NOWNESS et Art21",
+    "voix off en L"
+   ]
+  }
+ ]
+}

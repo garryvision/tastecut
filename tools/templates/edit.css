@@ -1,0 +1,29 @@
+      /* Registre documentaire d'après NOWNESS : Jost 400 (OFL, @fontsource 5.1.1) ; légendes carnet de labo en IBM Plex Mono (fournie par HyperFrames) */
+      @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal;
+                   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal;
+                   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Jost"; src: url("assets/fonts/jost-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: {w}px; height: {h}px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; }
+      .take { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #captions { position: absolute; inset: 0; z-index: 10; }
+      .caption { position: absolute; left: 0; right: 0; bottom: {caption_bottom}px; text-align: center; white-space: nowrap;
+                 font-family: "Jost", Futura, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.2;
+                 color: #ffffff; text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.55); }
+      .caption.fort { bottom: auto; top: 50%; transform: translateY(-50%); font-size: {emphasis_px}px; line-height: 1.1;
+                      white-space: normal; padding: 0 8%; }
+      .titre { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      @font-face { font-family: "Didot Film"; font-style: italic; src: local("Didot Italic"), local("Didot-Italic"); }
+      .titre-film { margin: 0; font-family: "Didot Film", serif; font-style: italic; font-weight: 400; font-size: 60px; color: #ffffff; }
+      .titre-film .cache { visibility: hidden; }
+      .titre-mot { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: {emphasis_px}px;
+                   letter-spacing: -0.045em; text-transform: lowercase; color: #FBF8D5; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
+      .titre-ligne { margin: 12px 0 0; font-family: "IBM Plex Mono", monospace; font-size: {legend_px}px; letter-spacing: 0.08em;
+                     color: #FBF8D5; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+      .carte { position: absolute; inset: 0; z-index: 8; background: #ffffff; display: flex; align-items: center; justify-content: center; }
+      .carte-texte { font-family: "Jost", Futura, sans-serif; font-weight: 400; font-size: {card_px}px; color: #121212; text-align: center; padding: 0 8%; }
+      .legende { position: absolute; z-index: 9; font-family: "IBM Plex Mono", monospace; font-size: {legend_px}px; line-height: 1.45;
+                 letter-spacing: 0.08em; text-transform: uppercase; color: {legend_color}; }
+      .haut { top: {legend_top}px; } .bas { bottom: {legend_bottom}px; } .gauche { left: {legend_side}px; text-align: left; } .droite { right: {legend_side}px; text-align: right; }

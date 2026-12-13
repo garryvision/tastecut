@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" data-resolution="{res}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width={w}, height={h}">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+{css}
+    </style>
+  </head>
+  <body>
+    <!-- Généré par tools/build_edit.py depuis plan.json : modifier le plan, pas ce fichier. {title} -->
+    <div data-hf-id="hf-dqaa" id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{w}" data-height="{h}">
+{body}
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+{tweens}
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

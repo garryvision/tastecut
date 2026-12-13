@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Table de montage</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #17171a; color: #e8e6e1; font: 14px/1.4 -apple-system, "Helvetica Neue", sans-serif;
+         display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  header { display: flex; gap: 16px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid #2b2b30; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header span { color: #8d8b86; font-size: 12px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 0; }
+  .ecran { display: flex; flex-direction: column; min-height: 0; background: #0d0d0f; }
+  video { flex: 1; min-height: 0; width: 100%; background: #000; }
+  .commandes { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #1f1f23; }
+  button { background: #33333a; color: inherit; border: 0; border-radius: 5px; padding: 6px 11px; font: inherit; cursor: pointer; }
+  button:hover { background: #44444d; }
+  button.primaire { background: #e0a93b; color: #1b1608; font-weight: 600; }
+  button.primaire:hover { background: #efbb52; }
+  #temps { font-variant-numeric: tabular-nums; min-width: 112px; }
+  label { display: inline-flex; gap: 5px; align-items: center; color: #b5b3ad; font-size: 12px; }
+  aside { border-left: 1px solid #2b2b30; display: flex; flex-direction: column; min-height: 0; padding: 12px; gap: 10px; }
+  aside h2 { font-size: 13px; margin: 0; color: #b5b3ad; font-weight: 600; }
+  #choix b { display: block; font-size: 15px; }
+  #choix small { color: #8d8b86; display: block; }
+  #choix p { margin: 4px 0 0; }
+  .rapides { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rapides button { font-size: 12px; padding: 4px 8px; }
+  textarea { width: 100%; background: #111114; color: inherit; border: 1px solid #3a3a41; border-radius: 5px; padding: 8px; font: inherit; resize: vertical; }
+  textarea:focus { outline: 1px solid #e0a93b; }
+  #remarques { flex: 1; min-height: 40px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+  #remarques li { padding: 6px 7px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+  #remarques li:hover { background: #26262b; }
+  #remarques i { color: #e0a93b; font-style: normal; }
+  #copie { color: #7fc48f; font-size: 12px; min-height: 16px; }
+  .table { background: #1f1f23; border-top: 1px solid #2b2b30; display: grid; grid-template-columns: 92px minmax(0, 1fr); }
+  .noms div { height: 44px; display: flex; align-items: center; padding-left: 12px; font-size: 12px; color: #b5b3ad; border-top: 1px solid #2b2b30; }
+  .noms .regle { height: 24px; border-top: 0; }
+  .noms .plans { height: 72px; }
+  #defile { overflow-x: auto; position: relative; }
+  #contenu { position: relative; }
+  #regle { height: 24px; position: relative; cursor: pointer; }
+  .graduation { position: absolute; top: 0; bottom: 0; border-left: 1px solid #3a3a41; padding-left: 3px; font-size: 10px; color: #8d8b86; }
+  .piste { height: 44px; position: relative; border-top: 1px solid #2b2b30; }
+  .piste.plans { height: 72px; }
+  .clip { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; overflow: hidden; cursor: pointer; font-size: 11px; line-height: 1.25;
+          padding: 3px 5px; white-space: nowrap; border: 1px solid rgba(0,0,0,.45); }
+  .plans .clip { background-color: #3f4b63; background-size: auto 100%; background-position: center; color: #fff; }
+  .plans .clip span { background: rgba(0,0,0,.65); padding: 0 3px; border-radius: 2px; }
+  .voix .clip { background: #2f7a68; }
+  .ambiance .clip { background: #6a5a3a; }
+  .soustitres .clip { background: #54486f; }
+  .clip:hover { filter: brightness(1.2); }
+  .clip.actif { box-shadow: inset 0 0 0 1px #fff; }
+  .clip.choisi { box-shadow: inset 0 0 0 2px #e0a93b; }
+  .clip.note::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: #e0a93b; }
+  #tete { position: absolute; top: 0; bottom: 0; width: 1px; background: #ff5a4f; pointer-events: none; z-index: 5; }
+  #tete::before { content: ""; position: absolute; left: -5px; top: 0; border: 5px solid transparent; border-top-color: #ff5a4f; }
+</style>
+</head>
+<body>
+<header><h1 id="titre"></h1><span id="fichier"></span></header>
+<main>
+  <section class="ecran">
+    <video id="video" preload="auto" playsinline></video>
+    <div class="commandes">
+      <button id="lecture">Lecture</button>
+      <span id="temps"></span>
+      <label><input type="checkbox" id="boucle"> Boucler le rectangle choisi</label>
+      <label>Zoom <input type="range" id="zoom" min="1" max="8" step="0.5" value="1"></label>
+      <button id="marque">Note à cet instant</button>
+    </div>
+  </section>
+  <aside>
+    <div id="choix"><b>Clique sur un rectangle</b><small>Espace : lecture. Flèches : plan précédent ou suivant.</small></div>
+    <div class="rapides" id="rapides"></div>
+    <textarea id="note" rows="3" placeholder="Ta remarque sur ce moment" disabled></textarea>
+    <h2>Remarques</h2>
+    <ul id="remarques"></ul>
+    <textarea id="global" rows="2" placeholder="Remarque sur toute la vidéo"></textarea>
+    <button class="primaire" id="copier">Copier mes remarques</button>
+    <div id="copie"></div>
+  </aside>
+</main>
+<section class="table">
+  <div class="noms" id="noms"><div class="regle"></div></div>
+  <div id="defile"><div id="contenu"><div id="regle"></div><div id="tete"></div></div></div>
+</section>
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const video = $("video"), defile = $("defile"), contenu = $("contenu"), tete = $("tete");
+const CLE = "table-montage:" + DATA.project + ":" + DATA.render;
+const RAPIDES = ["À couper", "À raccourcir", "À rallonger", "Autre plan", "Son à revoir", "Texte à corriger", "Très bien"];
+const notes = JSON.parse(localStorage.getItem(CLE) || "{}");
+const elements = [];
+let choisi = null, echelle = 1;
+
+const num = t => t.toFixed(2).replace(".", ",") + " s";
+const cleDe = c => c.piste + ":" + c.start.toFixed(2);
+function enregistrer() { localStorage.setItem(CLE, JSON.stringify(notes)); afficherRemarques(); }
+function aller(t) { video.currentTime = Math.max(0, Math.min(t, DATA.total - 0.01)); majTete(); }
+
+function construire() {
+  $("titre").textContent = DATA.title;
+  $("fichier").textContent = DATA.render;
+  document.title = "Table de montage · " + DATA.title;
+  video.src = DATA.video;
+  DATA.tracks.forEach(piste => {
+    const nom = document.createElement("div");
+    nom.textContent = piste.name; nom.className = piste.id; $("noms").appendChild(nom);
+    const ligne = document.createElement("div");
+    ligne.className = "piste " + piste.id; contenu.appendChild(ligne);
+    piste.clips.forEach(c => {
+      c.piste = piste.name;
+      const el = document.createElement("div");
+      el.className = "clip"; el.title = [c.label, c.detail, c.source].filter(Boolean).join(" · ");
+      if (c.thumb) el.style.backgroundImage = `url("${c.thumb}")`;
+      const texte = document.createElement("span"); texte.textContent = c.label; el.appendChild(texte);
+      el.onclick = e => { e.stopPropagation(); choisir(c, el); aller(c.start); };
+      ligne.appendChild(el); elements.push({ c, el });
+    });
+  });
+  RAPIDES.forEach(r => {
+    const b = document.createElement("button"); b.textContent = r;
+    b.onclick = () => { if (!choisi) return; const n = $("note"); n.value = n.value ? n.value + " " + r.toLowerCase() : r; sauverNote(); n.focus(); };
+    $("rapides").appendChild(b);
+  });
+  disposer(); afficherRemarques(); majTete();
+}
+
+function disposer() {
+  const px = (defile.clientWidth - 2) / DATA.total * echelle;
+  contenu.style.width = DATA.total * px + "px";
+  elements.forEach(({ c, el }) => { el.style.left = c.start * px + "px"; el.style.width = Math.max(2, c.dur * px - 1) + "px"; });
+  const regle = $("regle"); regle.textContent = "";
+  const pas = px * 5 < 40 ? 10 : px < 24 ? 5 : 1;
+  for (let t = 0; t <= DATA.total; t += pas) {
+    const g = document.createElement("div"); g.className = "graduation"; g.style.left = t * px + "px";
+    g.textContent = t % 5 === 0 ? t + " s" : ""; regle.appendChild(g);
+  }
+  majTete();
+}
+
+function choisir(c, el) {
+  elements.forEach(x => x.el.classList.remove("choisi"));
+  if (el) el.classList.add("choisi");
+  choisi = c;
+  const details = [c.piste, num(c.start) + " à " + num(c.start + c.dur), c.speed, c.source].filter(Boolean).join(" · ");
+  $("choix").innerHTML = "";
+  const b = document.createElement("b"); b.textContent = c.label;
+  const s = document.createElement("small"); s.textContent = details;
+  $("choix").append(b, s);
+  if (c.detail) { const p = document.createElement("p"); p.textContent = c.detail; $("choix").appendChild(p); }
+  const n = $("note"); n.disabled = false; n.value = notes[cleDe(c)]?.texte || "";
+}
+
+function sauverNote() {
+  if (!choisi) return;
+  const k = cleDe(choisi), v = $("note").value.trim();
+  if (v) notes[k] = { piste: choisi.piste, label: choisi.label, start: choisi.start, texte: v }; else delete notes[k];
+  enregistrer();
+}
+
+function afficherRemarques() {
+  const ul = $("remarques"); ul.textContent = "";
+  Object.values(notes).sort((a, b) => a.start - b.start).forEach(n => {
+    const li = document.createElement("li");
+    li.innerHTML = "<i></i> "; li.firstChild.textContent = num(n.start);
+    li.append(`${n.piste === "Plans" ? n.label : n.piste} : ${n.texte}`);
+    li.onclick = () => aller(n.start); ul.appendChild(li);
+  });
+  elements.forEach(({ c, el }) => el.classList.toggle("note", !!notes[cleDe(c)]));
+}
+
+function texteRemarques() {
+  const lignes = [`Retour sur ${DATA.project} (${DATA.render})`];
+  const g = $("global").value.trim(); if (g) lignes.push("Toute la vidéo : " + g);
+  Object.values(notes).sort((a, b) => a.start - b.start).forEach(n =>
+    lignes.push(`- ${num(n.start)}, ${n.piste}, ${n.label} : ${n.texte}`));
+  return lignes.join("\n");
+}
+
+async function copier() {
+  const texte = texteRemarques();
+  try { await navigator.clipboard.writeText(texte); }
+  catch { const t = document.createElement("textarea"); t.value = texte; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  $("copie").textContent = "Copié. Colle-le dans la conversation.";
+}
+
+function majTete() {
+  const t = video.currentTime || 0, px = contenu.clientWidth / DATA.total;
+  tete.style.left = t * px + "px";
+  $("temps").textContent = num(t) + " / " + num(DATA.total);
+  elements.forEach(({ c, el }) => el.classList.toggle("actif", t >= c.start && t < c.start + c.dur));
+  if (!video.paused && (t * px < defile.scrollLeft || t * px > defile.scrollLeft + defile.clientWidth - 40)) defile.scrollLeft = t * px - 60;
+  if ($("boucle").checked && choisi?.dur && !video.paused && t >= choisi.start + choisi.dur) video.currentTime = choisi.start;
+}
+function boucleImage() { majTete(); if (!video.paused) requestAnimationFrame(boucleImage); }
+
+function basculer() { video.paused ? video.play() : video.pause(); }
+function planVoisin(sens) {
+  const plans = DATA.tracks[0].clips, t = video.currentTime + 0.01;
+  const i = plans.findIndex(c => t >= c.start && t < c.start + c.dur);
+  const c = plans[Math.max(0, Math.min(plans.length - 1, i + sens))];
+  choisir(c, elements.find(x => x.c === c).el); aller(c.start);
+}
+
+video.onplay = () => { $("lecture").textContent = "Pause"; boucleImage(); };
+video.onpause = () => { $("lecture").textContent = "Lecture"; majTete(); };
+video.ontimeupdate = majTete;
+$("lecture").onclick = basculer;
+$("note").oninput = sauverNote;
+$("copier").onclick = copier;
+$("zoom").oninput = e => { echelle = +e.target.value; disposer(); };
+$("marque").onclick = () => {
+  const c = { piste: "Instant", label: "Note libre", start: video.currentTime, dur: 0 };
+  choisir(c, null); $("note").focus();
+};
+$("regle").onclick = e => aller((e.clientX - contenu.getBoundingClientRect().left) / contenu.clientWidth * DATA.total);
+window.onresize = disposer;
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.code === "Space") { e.preventDefault(); basculer(); }
+  if (e.code === "ArrowLeft") { e.preventDefault(); planVoisin(-1); }
+  if (e.code === "ArrowRight") { e.preventDefault(); planVoisin(1); }
+});
+construire();
+</script>
+</body>
+</html>

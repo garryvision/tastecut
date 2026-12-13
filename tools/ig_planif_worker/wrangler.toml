@@ -1,0 +1,13 @@
+name = "ig-planif"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+BUCKET_NAME = "reels-planifies"
+
+[[r2_buckets]]
+binding = "REELS"
+bucket_name = "reels-planifies"

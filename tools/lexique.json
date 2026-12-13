@@ -1,0 +1,5 @@
+{
+ "_lisezmoi": "Your vocabulary for transcription. 'vocabulaire' is given to Whisper before transcribing (a spelling hint: your name, places, expressions). 'expressions' fixes words afterwards, word for word, ignoring case and punctuation; a fix may have more or fewer words. Add each mistake you spot once and it will not come back. Votre vocabulaire pour la transcription : ajoutez chaque erreur repérée une fois.",
+ "vocabulaire": "",
+ "expressions": {}
+}

@@ -1,0 +1,9 @@
+{
+ "_doc": "Look « Documentaire + pellicule 10 % », choisi par le créateur le 30 octobre 2026 (vault : MONTAGE IA/2 RECHERCHES/Colorimétrie - recherche et essais de looks). Se pose sur des images déjà converties en Rec.709 (import_selects.py --dlogm) et sur la correction primaire de la séance (plan.json grade.adjust et grade.curves). adjust_delta s'ajoute à la primaire ; le reste remplace.",
+ "adjust_delta": {"contrast": -0.08, "blacks": 0.05, "saturation": -0.06},
+ "wheels": {
+  "shadows": {"hue": 200, "amount": 0.05, "level": 0},
+  "highlights": {"hue": 40, "amount": 0.03, "level": 0}
+ },
+ "details": {"grain": 0.1}
+}

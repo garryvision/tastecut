@@ -1,0 +1,39 @@
+# Media and renders stay out of Git
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4a
+*.wav
+*.mp3
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.heic
+*.HEIC
+*.cube
+edits/*/assets/
+edits/*/renders/
+edits/*/snapshots/
+edits/*/.hyperframes/
+review/
+renders/
+derush/
+
+# Environments and caches
+node_modules/
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+.hyperframes/
+.env
+.env.*
+.claude/settings.local.json
+
+# Your publishing data: statistics, weekly reports and Reel notes stay on your Mac
+reports/
+reels/

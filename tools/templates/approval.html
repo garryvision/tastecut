@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation du montage</title>
+<style>
+  :root { --bg: #f6f5f1; --fg: #161616; --muted: #6b6b66; --card: #ffffff; --line: #e3e1da; --flag: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121211; --fg: #ecebe6; --muted: #9a9993; --card: #1c1c1a; --line: #2e2e2b; --flag: #ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 -apple-system, "Helvetica Neue", sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 16px; margin: 0; flex: 1 1 260px; }
+  .sub { color: var(--muted); font-size: 13px; display: block; font-weight: 400; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .card.flagged { border-color: var(--flag); }
+  img { width: 100%; border-radius: 6px; background: #000; }
+  .meta { font-size: 13px; } .t { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .why { margin: 0; color: var(--muted); font-size: 13px; min-height: 1em; }
+  label { font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  textarea { font: inherit; font-size: 13px; width: 100%; min-height: 48px; resize: vertical; border: 1px solid var(--line); border-radius: 6px; padding: 6px; background: var(--bg); color: var(--fg); }
+  #out { display: none; margin: 0 16px 16px; width: calc(100% - 32px); min-height: 120px; }
+  #status { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{title}<span class="sub">{project} · ouverture, juste après chaque coupe, fin</span></h1>
+  <span id="status"></span>
+  <button id="ok">Tout est bon</button>
+  <button id="copy" class="primary">Copier les corrections</button>
+</header>
+<main>
+{cards}
+</main>
+<textarea id="out" readonly></textarea>
+<script>
+  const key = "approbation:" + location.pathname;
+  const cards = [...document.querySelectorAll(".card")];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+  cards.forEach((c) => {
+    const s = saved[c.dataset.t] || {}, flag = c.querySelector(".flag"), note = c.querySelector(".note");
+    flag.checked = !!s.flag; note.value = s.note || ""; c.classList.toggle("flagged", flag.checked);
+    const save = () => {
+      c.classList.toggle("flagged", flag.checked || note.value.trim() !== "");
+      saved[c.dataset.t] = { flag: flag.checked, note: note.value };
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+    };
+    flag.addEventListener("change", save); note.addEventListener("input", save);
+  });
+  function report(text) {
+    const out = document.getElementById("out"), status = document.getElementById("status");
+    out.value = text; out.style.display = "block"; out.select();
+    const done = () => { status.textContent = "Copié : à coller à Claude Code"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  }
+  document.getElementById("copy").addEventListener("click", () => {
+    const lines = cards.filter((c) => c.querySelector(".flag").checked || c.querySelector(".note").value.trim())
+      .map((c) => `- ${c.dataset.t} s (${c.dataset.shot}) : ${c.querySelector(".note").value.trim() || "à revoir"}`);
+    report(lines.length ? `Corrections pour {project} :\n` + lines.join("\n") : "{project} : rien à corriger sur les images.");
+  });
+  document.getElementById("ok").addEventListener("click", () => report("{project} : tout est bon sur les images."));
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "defauts", "non_verifie"],
+  "properties": {
+    "verdict": {"type": "string", "enum": ["rouge", "vert"]},
+    "defauts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["regle", "moment_s", "plan", "preuve", "gravite"],
+        "properties": {
+          "regle": {"type": "string"},
+          "moment_s": {"type": "number"},
+          "plan": {"type": "string"},
+          "preuve": {"type": "string"},
+          "gravite": {"type": "string", "enum": ["bloquant", "à regarder"]}
+        }
+      }
+    },
+    "non_verifie": {"type": "array", "items": {"type": "string"}}
+  }
+}

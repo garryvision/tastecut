@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revue de la journée</title>
+<style>
+  :root { --bg: #f6f5f1; --fg: #161616; --muted: #6b6b66; --card: #fff; --line: #e3e1da; --on: #161616; --ok: #1e7b3a; --fix: #a15c00; --no: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121211; --fg: #ecebe6; --muted: #9a9993; --card: #1c1c1a; --line: #2e2e2b; --on: #ecebe6; --ok: #6fd08c; --fix: #f0b35a; --no: #ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 -apple-system, "Helvetica Neue", sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0; flex: 1 1 240px; } .muted, #status { color: var(--muted); font-size: 13px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  #copy { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+  .reel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .reel.valider { border-color: var(--ok); } .reel.corriger { border-color: var(--fix); } .reel.rejeter { border-color: var(--no); opacity: .7; }
+  h2 { margin: 0 0 10px; font-size: 18px; text-transform: capitalize; } h3 { margin: 14px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .videos { display: flex; gap: 10px; flex-wrap: wrap; } video { max-height: 420px; max-width: 100%; border-radius: 8px; background: #000; }
+  .covers { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cover { padding: 0; border: 2px solid transparent; border-radius: 8px; position: relative; background: none; }
+  .cover img { width: 92px; display: block; border-radius: 6px; } .cover.on { border-color: var(--on); }
+  .cover span { position: absolute; left: 4px; top: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 0 5px; border-radius: 4px; }
+  .descs { display: flex; flex-direction: column; gap: 6px; }
+  .desc { display: flex; gap: 8px; align-items: flex-start; padding: 8px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .decision { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: flex-start; }
+  .act.sel[data-v="valider"] { background: var(--ok); color: #fff; } .act.sel[data-v="corriger"] { background: var(--fix); color: #fff; } .act.sel[data-v="rejeter"] { background: var(--no); color: #fff; }
+  .note { flex: 1 1 260px; min-height: 40px; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--bg); color: var(--fg); }
+  #out { display: none; width: calc(100% - 32px); margin: 0 16px 16px; min-height: 140px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Revue · {journee}<span class="muted"> · {count} Reels</span></h1>
+  <span id="status"></span>
+  <button id="copy">Copier mes décisions</button>
+</header>
+<main>
+{reels}
+</main>
+<textarea id="out" readonly></textarea>
+<script>
+  const key = "revue:" + location.pathname;
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} };
+  document.querySelectorAll(".reel").forEach((r) => {
+    const id = r.dataset.id, s = st[id] = st[id] || {};
+    const covers = [...r.querySelectorAll(".cover")], acts = [...r.querySelectorAll(".act")], note = r.querySelector(".note");
+    const setCover = (i) => { covers.forEach((c) => c.classList.toggle("on", c.dataset.i === i)); s.cover = i; save(); };
+    const setAct = (v) => { acts.forEach((a) => a.classList.toggle("sel", a.dataset.v === v)); r.className = "reel " + (v || ""); s.act = v; save(); };
+    covers.forEach((c) => c.addEventListener("click", () => setCover(c.dataset.i)));
+    acts.forEach((a) => a.addEventListener("click", () => setAct(a.dataset.v)));
+    r.querySelectorAll(".desc input").forEach((i) => i.addEventListener("change", () => { s.desc = i.value; save(); }));
+    note.addEventListener("input", () => { s.note = note.value; save(); });
+    if (s.cover) setCover(s.cover);
+    if (s.desc) { const i = r.querySelector(`.desc input[value="${s.desc}"]`); if (i) i.checked = true; }
+    if (s.act) setAct(s.act);
+    note.value = s.note || "";
+  });
+  document.getElementById("copy").addEventListener("click", () => {
+    const lines = [...document.querySelectorAll(".reel")].map((r) => {
+      const on = r.querySelector(".cover.on"), d = r.querySelector(".desc input:checked"), s = st[r.dataset.id] || {};
+      return `- ${r.dataset.id} : ${s.act || "pas décidé"}, couverture ${on ? on.dataset.i : "?"}, description ${d ? d.value : "?"}${s.note ? " ; " + s.note : ""}`;
+    });
+    const text = "Revue {journee} :\n" + lines.join("\n"), out = document.getElementById("out"), status = document.getElementById("status");
+    out.value = text; out.style.display = "block"; out.select();
+    const done = () => { status.textContent = "Copié : à coller à Claude Code"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { document.execCommand("copy"); done(); }); else { document.execCommand("copy"); done(); }
+  });
+</script>
+</body>
+</html>

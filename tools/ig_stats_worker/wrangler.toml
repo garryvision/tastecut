@@ -1,0 +1,10 @@
+name = "ig-stats-releve"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["0 8 * * *"] # 9 h à Paris en hiver, 10 h en été
+
+[[r2_buckets]]
+binding = "RELEVES"
+bucket_name = "ig-stats-releves"

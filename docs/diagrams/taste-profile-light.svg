@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="The engine reads your taste profile before every cut; your words keep it up to date"><title>The engine reads your taste profile before every cut; your words keep it up to date</title>
+<defs><marker id="tip-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#59636E" stroke-width="1.6"/></marker><marker id="tip-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#CF222E" stroke-width="1.6"/></marker></defs>
+<rect width="1200" height="520" fill="#FFFFFF"/>
+<line x1="21" y1="28" x2="35" y2="28" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="28" y1="21" x2="28" y2="35" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1165" y1="28" x2="1179" y2="28" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1172" y1="21" x2="1172" y2="35" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="21" y1="492" x2="35" y2="492" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="28" y1="485" x2="28" y2="499" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1165" y1="492" x2="1179" y2="492" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1172" y1="485" x2="1172" y2="499" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="70.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">You</text>
+<text x="70.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">film your day</text>
+<text x="70.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">review in your words</text>
+<text x="70.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">say what is valid</text>
+<text x="400.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Your taste profile</text>
+<text x="400.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">plain text files you can change</text>
+<line x1="400" y1="159" x2="780" y2="159" stroke="#D1D9E0" stroke-width="1"/>
+<text x="400.0" y="178.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#1F2328" text-anchor="start" letter-spacing="0">profile/RULES.md</text>
+<text x="550.0" y="178.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">rules learned from your feedback</text>
+<line x1="400" y1="189" x2="780" y2="189" stroke="#D1D9E0" stroke-width="1"/>
+<text x="400.0" y="208.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#1F2328" text-anchor="start" letter-spacing="0">presets.json</text>
+<text x="550.0" y="208.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">the kinds of videos you make</text>
+<line x1="400" y1="219" x2="780" y2="219" stroke="#D1D9E0" stroke-width="1"/>
+<text x="400.0" y="238.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#1F2328" text-anchor="start" letter-spacing="0">look + LUTs</text>
+<text x="550.0" y="238.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">your colour</text>
+<line x1="400" y1="249" x2="780" y2="249" stroke="#D1D9E0" stroke-width="1"/>
+<text x="400.0" y="268.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#1F2328" text-anchor="start" letter-spacing="0">lexique.json</text>
+<text x="550.0" y="268.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">your names and words</text>
+<line x1="400" y1="279" x2="780" y2="279" stroke="#D1D9E0" stroke-width="1"/>
+<text x="400.0" y="298.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#1F2328" text-anchor="start" letter-spacing="0">build_edit.py</text>
+<text x="550.0" y="298.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">captions, sizes, safe zones</text>
+<line x1="400" y1="309" x2="780" y2="309" stroke="#D1D9E0" stroke-width="1"/>
+<text x="400.0" y="328.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#1F2328" text-anchor="start" letter-spacing="0">edit_lint.py</text>
+<text x="550.0" y="328.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">what blocks a render</text>
+<line x1="400" y1="339" x2="780" y2="339" stroke="#D1D9E0" stroke-width="1"/>
+<text x="400.0" y="358.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#1F2328" text-anchor="start" letter-spacing="0">verifier.md</text>
+<text x="550.0" y="358.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">what the checker hunts for</text>
+<line x1="400" y1="369" x2="780" y2="369" stroke="#D1D9E0" stroke-width="1"/>
+<text x="960.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Engine</text>
+<text x="960.0" y="146.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">ingest and proxies</text>
+<text x="960.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">hear and transcribe</text>
+<text x="960.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">cut from plan.json</text>
+<text x="960.0" y="206.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">check, then render</text>
+<line x1="250.0" y1="190.0" x2="384.0" y2="190.0" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
+<rect x="275.0" y="162.0" width="84.0" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
+<text x="317.0" y="175.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">your words</text>
+<line x1="792.0" y1="190.0" x2="946.0" y2="190.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="790.7" y="162.0" width="156.6" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="869.0" y="175.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">read before every cut</text>
+<path d="M 1030 240 C 1030 440, 700 452, 600 452 C 300 452, 140 440, 140 220" fill="none" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="561.3" y="442.0" width="77.4" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="600.0" y="455.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">final.mp4</text>
+</svg>
