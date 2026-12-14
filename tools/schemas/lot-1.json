@@ -1,0 +1,50 @@
+{
+  "$id": "lot/1",
+  "description": "A batch of rendered Reels sent to a validation app by tools/lot.py. Partial while complet is false: attendus Reels are expected, reels holds those whose files have arrived.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "date", "complet", "attendus", "reels"],
+  "properties": {
+    "schema": {"const": "lot/1"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "complet": {"type": "boolean"},
+    "attendus": {"type": "integer", "minimum": 0},
+    "reels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "compte", "trend", "piece", "accroche", "video_key", "video_md5", "apercu_key", "couverture_key",
+                     "legende", "son", "controles", "duree_s"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+          "compte": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "trend": {"type": ["string", "null"]},
+          "piece": {"type": ["string", "null"]},
+          "accroche": {"type": ["string", "null"]},
+          "video_key": {"type": "string", "pattern": "^lots/"},
+          "video_md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+          "apercu_key": {"type": "string", "pattern": "^lots/"},
+          "couverture_key": {"type": ["string", "null"], "pattern": "^lots/"},
+          "legende": {"type": "string"},
+          "son": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["bibliotheque"],
+            "properties": {"bibliotheque": {"type": "boolean"}}
+          },
+          "controles": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["erreurs", "avertissements"],
+            "properties": {
+              "erreurs": {"type": "array", "items": {"type": "string"}},
+              "avertissements": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "duree_s": {"type": "number", "minimum": 0}
+        }
+      }
+    }
+  }
+}

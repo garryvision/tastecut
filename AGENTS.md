@@ -50,6 +50,15 @@ If the creator has connected Instagram ([docs/how-to/publish-to-instagram.md](do
 - Before proposing descriptions, read `review/descriptions-bilan.md` (`tools/descriptions.py`): it says how the creator rewrites your proposals.
 - Read statistics as numbers and observations. A conclusion about openings, formats or music follows the protocol of `tools/ab_registry.py`; it enters the presets or `profile/RULES.md` only when the creator validates it.
 
+## Lot pour validation (optional)
+
+Only when the creator validates on another app that receives batches (`TASTECUT_OS_URL` is set, [docs/how-to/publish-to-instagram.md](docs/how-to/publish-to-instagram.md), "Send a batch to a validation app"):
+
+- After the render of a version that passed the checks, add it to the day's batch instead of publishing it: `python3 -I tools/lot.py ajouter edits/<video> --compte <compte> --legende-file <caption> [--trend …] [--piece …] [--accroche …] [--couverture …] [--son-bibliotheque]`.
+- A version whose checks have an error is added with its errors, which the app shows and blocks; never hide one, never add a version you would not post yourself.
+- Send at the end of the session, or when the creator asks: `python3 -I tools/lot.py pousser`. If it is cut, run it again: nothing is sent twice. `lot.py etat` shows what has arrived.
+- The creator's gesture in that app is their "publish" on the exact file: do not run `ig_publish.py publish` or `ig_planif.py ajouter` for a version of the batch.
+
 ## Never
 
 - Modify, move or delete the creator's source footage. Tools only read it.

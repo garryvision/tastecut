@@ -3,10 +3,12 @@
 # Tourne en local : aucun appel à Claude, aucun quota consommé.
 # Pour l'arrêter : launchctl bootout gui/$(id -u)/com.tastecut.instagram-stats
 #                  puis supprimer ~/Library/LaunchAgents/com.tastecut.instagram-stats.plist
+# Plusieurs comptes : TASTECUT_COMPTE=<compte> nomme la tâche com.tastecut.instagram-stats.<compte> (une tâche par compte).
+# IG_SCHEDULE_DRY_RUN=1 affiche la tâche sans l'installer.
 
 set -eu
 
-readonly LABEL="com.tastecut.instagram-stats"
+readonly LABEL="com.tastecut.instagram-stats${TASTECUT_COMPTE:+.$TASTECUT_COMPTE}"
 readonly SCRIPT="${0:A:h}/ig_stats.py"
 readonly PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 
@@ -14,9 +16,10 @@ if [[ -z "${TASTECUT_IG_USER_ID:-}" ]]; then
   print "Set TASTECUT_IG_USER_ID first: docs/how-to/publish-to-instagram.md" >&2
   exit 1
 fi
-readonly LOG="$HOME/Library/Logs/ig-stats.log"
+readonly LOG="$HOME/Library/Logs/ig-stats${TASTECUT_COMPTE:+-$TASTECUT_COMPTE}.log"
 
-cat > "$PLIST" <<EOF
+plist() {
+  cat <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -35,6 +38,8 @@ cat > "$PLIST" <<EOF
     <key>TASTECUT_IG_USER_ID</key><string>$TASTECUT_IG_USER_ID</string>
     <key>TASTECUT_STATS_WORKER_URL</key><string>${TASTECUT_STATS_WORKER_URL:-}</string>
     <key>TASTECUT_KEYCHAIN_ACCOUNT</key><string>${TASTECUT_KEYCHAIN_ACCOUNT:-tastecut}</string>
+    <key>TASTECUT_TZ</key><string>${TASTECUT_TZ:-Europe/Paris}</string>
+    <key>TASTECUT_COMPTE</key><string>${TASTECUT_COMPTE:-}</string>
   </dict>
   <key>RunAtLoad</key><true/>
   <key>ProcessType</key><string>Background</string>
@@ -44,6 +49,13 @@ cat > "$PLIST" <<EOF
 </dict>
 </plist>
 EOF
+}
+
+if [[ -n "${IG_SCHEDULE_DRY_RUN:-}" ]]; then
+  plist
+  exit 0
+fi
+plist > "$PLIST"
 
 plutil -lint "$PLIST"
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true

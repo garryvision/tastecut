@@ -2,7 +2,6 @@
 // Une préparation Meta expire en 24 h et l'API n'a pas de paramètre de date : tout se fait donc le jour J, en plusieurs réveils.
 // planifie -> envoye (Meta récupère la vidéo) -> publication -> done/. Mode essai uniquement.
 const GRAPH = "https://graph.facebook.com/v27.0";
-const IG_USER_ID = "YOUR_INSTAGRAM_USER_ID"; // set before `wrangler deploy` (docs/how-to/publish-to-instagram.md)
 const TRIAL_PARAMS = JSON.stringify({ graduation_strategy: "MANUAL" });
 const MAX_JOBS_PER_TICK = 3; // le plan gratuit limite les appels par exécution ; la file est triée par date
 const LINK_SECONDS = 3600;
@@ -12,6 +11,13 @@ const JOBS = "jobs/";
 const DONE = "done/";
 
 class RetryLater extends Error {}
+
+// The Instagram account id is a setting of each Worker (`npx wrangler secret put IG_USER_ID`), never a constant in the code:
+// one Worker per account (docs/how-to/publish-to-instagram.md, "Several accounts").
+function accountId(env) {
+  if (!env.IG_USER_ID) throw new Error("IG_USER_ID manquant : npx wrangler secret put IG_USER_ID (docs/how-to/publish-to-instagram.md)");
+  return env.IG_USER_ID;
+}
 
 async function graph(path, token, options = {}) {
   let response;
@@ -84,7 +90,7 @@ async function start(env, key, job) {
   else fields.thumb_offset = String(job.thumb_offset_ms);
   if (job.audio_configuration) fields.audio_configuration = job.audio_configuration; // son de la bibliothèque (13/12/2026)
   if (job.collaborators) fields.collaborators = job.collaborators;
-  const container = await graph(`${IG_USER_ID}/media`, env.IG_TOKEN, { method: "POST", body: new URLSearchParams(fields) });
+  const container = await graph(`${accountId(env)}/media`, env.IG_TOKEN, { method: "POST", body: new URLSearchParams(fields) });
   Object.assign(job, { etat: "envoye", container_id: container.id, envoye_le: Date.now() });
   await save(env, key, job);
 }
@@ -94,7 +100,7 @@ async function publish(env, key, job) {
   await save(env, key, job);
   let media;
   try {
-    media = await graph(`${IG_USER_ID}/media_publish`, env.IG_TOKEN, { method: "POST", body: new URLSearchParams({ creation_id: job.container_id }) });
+    media = await graph(`${accountId(env)}/media_publish`, env.IG_TOKEN, { method: "POST", body: new URLSearchParams({ creation_id: job.container_id }) });
   } catch (error) {
     await close(env, key, job, "a_verifier", "Reel à vérifier", `réponse incertaine de Meta, regarde ton profil : ${error.message}`);
     return;
@@ -128,6 +134,12 @@ async function advance(env, key, job) {
 }
 
 async function tick(env) {
+  try {
+    accountId(env); // before any job: a missing setting must not close jobs as failed
+  } catch (error) {
+    await alert(env, "Worker de planification mal réglé", `${error.message} : aucun Reel ne partira avant ce réglage`);
+    throw error;
+  }
   const { objects } = await env.REELS.list({ prefix: JOBS, limit: MAX_JOBS_PER_TICK });
   for (const { key } of objects) {
     if (Number(key.slice(JOBS.length).split("-")[0]) * 1000 > Date.now()) continue;

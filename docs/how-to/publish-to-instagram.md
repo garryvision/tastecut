@@ -45,6 +45,7 @@ Costs stay at zero within the free tiers. The tools add their own guards, well b
    export TASTECUT_KEYCHAIN_ACCOUNT="tastecut"   # account name of the keychain items
    export TASTECUT_R2_BUCKET="tastecut-reels"    # bucket for immediate trial Reels
    export TASTECUT_STATS_WORKER_URL=""           # see step 6
+   export TASTECUT_TZ="Europe/Paris"             # time zone of every date you type or read
    ```
 7. Read your publishing quota and your last posts, without changing anything:
    ```bash
@@ -93,8 +94,8 @@ The Worker `ig-planif` wakes every five minutes and publishes trial Reels at the
 
 ```bash
 cd tools/ig_planif_worker
-# in worker.js, replace YOUR_INSTAGRAM_USER_ID with your id
 npx wrangler r2 bucket create reels-planifies
+npx wrangler secret put IG_USER_ID      # the instagram_business_account id
 npx wrangler secret put IG_TOKEN        # the long-lived token
 npx wrangler secret put R2_ACCOUNT
 npx wrangler secret put R2_ACCESS_KEY
@@ -112,7 +113,7 @@ python3 -I tools/ig_planif.py annuler CODE
 python3 -I tools/ig_planif.py synchro     # brings back results; cancels what changed since validation
 ```
 
-- Dates are read in Europe/Paris time (`PARIS` in `tools/ig_planif.py`): change it to your time zone.
+- Dates are read in the time zone of `TASTECUT_TZ` (an IANA name such as `America/New_York` or `Asia/Ho_Chi_Minh`), Europe/Paris without it.
 - At least 15 minutes ahead, at most 45 days. H.264 or HEVC, at most 1920 pixels wide, 23 to 60 fps, 3 seconds to 15 minutes.
 - The Worker refuses a file that differs from the validated one, never publishes more than six hours late, and alerts you on every result. Trial Reels only.
 - When you renew the token (`ig_renew.py`), run `npx wrangler secret put IG_TOKEN` again in both Worker folders.
@@ -132,14 +133,59 @@ zsh tools/ig_schedule_install.sh           # every day at 9:00, or when the Mac 
 
 ```bash
 cd tools/ig_stats_worker
-# in worker.js, replace YOUR_INSTAGRAM_USER_ID with your id
 npx wrangler r2 bucket create ig-stats-releves
+npx wrangler secret put IG_USER_ID
 npx wrangler secret put IG_TOKEN
 npx wrangler secret put READ_KEY        # a long random string that protects the readings
 npx wrangler deploy
 security add-generic-password -a tastecut -s instagram-stats-worker-key -w   # paste the same READ_KEY
 export TASTECUT_STATS_WORKER_URL="https://ig-stats-releve.<your-subdomain>.workers.dev/releves"
 ```
+
+## Several accounts
+
+Each Instagram account has its own token, its own Workers and its own buckets. One shell works on one account at a time: its settings say which.
+
+1. Give the account a short name (letters, digits, hyphens; `my.brand_vn` becomes `my-brand-vn`) and its own keychain items, then connect it as in step 1:
+   ```bash
+   export TASTECUT_COMPTE="mybrand"
+   export TASTECUT_KEYCHAIN_ACCOUNT="tastecut-mybrand"
+   export TASTECUT_IG_USER_ID="its instagram_business_account id"
+   export TASTECUT_TZ="Asia/Ho_Chi_Minh"   # if it posts in another time zone
+   zsh tools/ig_keychain.sh && python3 -I tools/ig_renew.py && python3 -I tools/ig_check.py
+   ```
+   Keep these lines in a file per account outside the repository (for example `~/.tastecut/mybrand.zsh`) and `source` it before working on that account.
+2. Write the Wrangler configuration of its two Workers (`ig-planif-mybrand`, `ig-stats-releve-mybrand`, buckets `reels-planifies-mybrand` and `ig-stats-releves-mybrand`, its time zone). The files are ignored by Git:
+   ```bash
+   python3 -I tools/ig_workers_compte.py mybrand
+   ```
+3. Deploy each Worker as in steps 5 and 6, adding `-c wrangler.mybrand.toml` to every `wrangler` command (`r2 bucket create` with the bucket names above, `secret put IG_USER_ID`, `secret put IG_TOKEN`, `deploy`).
+4. With `TASTECUT_COMPTE` set, `ig_planif.py` uses the account's bucket and keeps its records in `review/ig-planif/<compte>/`, and `ig_schedule_install.sh` installs one daily job per account (`com.tastecut.instagram-stats.<compte>`).
+
+Without `TASTECUT_COMPTE`, nothing changes: one account, bucket `reels-planifies`, records in `review/ig-planif/`. Readings (`review/*.csv`) and reports (`reports/`) are kept per tastecut folder: give each account its own clone if both are measured on the same Mac. `python3 -I tools/ig_reglages.py` prints the settings in force.
+
+## Send a batch to a validation app
+
+Optional, for a creator who validates on another app (a phone dashboard of their own) instead of saying "publish" to the agent. `tools/lot.py` writes each rendered version into the day's batch, in the `lot/1` format (`tools/schemas/lot-1.json`), and sends it to that app. Nothing is published by tastecut here: the app shows the batch, the creator keeps or skips each Reel, and the app schedules what is kept with the md5 of the exact file.
+
+1. Store the machine token the app gave you, and its address:
+   ```bash
+   security add-generic-password -a "${TASTECUT_KEYCHAIN_ACCOUNT:-tastecut}" -s tastecut-os-machine -w   # paste the token
+   export TASTECUT_OS_URL="https://your-app.example"   # https only; http only on this Mac
+   ```
+2. After each render that passed the checks:
+   ```bash
+   python3 -I tools/lot.py ajouter edits/<video> --compte mybrand --legende-file caption.txt --trend "before-after" --piece "JACKET-01"
+   ```
+   The entry carries the md5 of the latest `renders/*-final.mp4`, its duration and the results of `edit_lint.py` and of the pre-render check, errors included. The same render added twice stays one entry.
+3. Send:
+   ```bash
+   python3 -I tools/lot.py pousser
+   python3 -I tools/lot.py etat
+   ```
+   Each file (final render, a 720p preview, the cover) goes once to `<address>/api/lots/fichiers/<key>`, then the batch to `<address>/api/lots`. Until every file has arrived the app receives the batch with `complet: false`, the number of Reels expected (`attendus`) and those received; run `pousser` again after a cut, nothing is sent twice.
+
+What the app must accept: `PUT /api/lots/fichiers/<key>` with the file as body and its `Content-MD5`, and `POST /api/lots` with the `lot/1` JSON, both with `Authorization: Bearer <token>`. The batch of a day is sent again whole after each Reel: the app replaces it by its date.
 
 ## 7. Learn from real views
 

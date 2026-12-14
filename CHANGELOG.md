@@ -4,6 +4,8 @@ Changes to this repository, newest first, in the spirit of [Keep a Changelog](ht
 
 ## Unreleased
 
+- A batch for a validation app: `lot.py ajouter`, `pousser`, `etat` write the day's rendered versions in the `lot/1` format (`tools/schemas/lot-1.json`), with the md5 of each final render and its check results, and send them once each, resuming after a cut. Optional: nothing changes without `TASTECUT_OS_URL`.
+- Several Instagram accounts and a chosen time zone: `TASTECUT_COMPTE` and `TASTECUT_TZ` (Europe/Paris by default, one account by default, so nothing changes without them); the Workers read the account id from their secret `IG_USER_ID` and refuse to start without it; `ig_workers_compte.py` writes one Worker configuration per account.
 - Every check that needs no render runs first (`avant_rendu.py`); the render refuses an unchecked project; drafts at 15 fps, single passages, and sound-only re-renders.
 - A time or a date written on screen is blocked by the lint.
 - Each refused version records its cause; the registry counts causes.

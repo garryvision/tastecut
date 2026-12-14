@@ -34,6 +34,10 @@ __pycache__/
 .env.*
 .claude/settings.local.json
 
+# One Wrangler configuration per Instagram account (tools/ig_workers_compte.py)
+tools/ig_planif_worker/wrangler.*.toml
+tools/ig_stats_worker/wrangler.*.toml
+
 # Your publishing data: statistics, weekly reports and Reel notes stay on your Mac
 reports/
 reels/

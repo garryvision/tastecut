@@ -7,7 +7,9 @@ Seulement après le « publie » du créateur sur la version exacte et la date. 
     /usr/bin/python3 -I tools/ig_planif.py annuler CODE
     /usr/bin/python3 -I tools/ig_planif.py synchro   # rapatrie les résultats, annule ce qui a changé depuis la validation
     /usr/bin/python3 -I tools/ig_planif.py montages [--json]   # essai → dossier edits/ (ig_planif_montages.py)
-Dates en heure de Paris. Les fichiers restent sur le dépôt R2 privé jusqu'à la publication.
+Dates dans le fuseau TASTECUT_TZ (Europe/Paris sans lui). Les fichiers restent sur le dépôt R2 privé jusqu'à la publication.
+Plusieurs comptes : TASTECUT_COMPTE choisit le dépôt (reels-planifies-<compte>) et les fiches (review/ig-planif/<compte>/),
+avec TASTECUT_KEYCHAIN_ACCOUNT pour son jeton (docs/how-to/publish-to-instagram.md, « Several accounts »).
 """
 from __future__ import annotations
 
@@ -31,10 +33,10 @@ from ig_publish import GRAPH_URL, MAX_CAPTION_LENGTH, PublishError, file_digest,
 from ig_audio import AudioError, add_publish_options, options_fields  # noqa: E402
 from ig_planif_montages import command as montages_command, montage_folder, record_montage  # noqa: E402
 from ig_r2 import MAX_UPLOADS_PER_MONTH, MAX_VIDEO_BYTES, R2Error, call, presign, read_credentials, record_upload, uploads_this_month  # noqa: E402
+from ig_reglages import SettingsError, compte, planif_bucket, time_zone  # noqa: E402
 
-BUCKET = "reels-planifies"
-STATE_DIR = Path(__file__).resolve().parent.parent / "review" / "ig-planif"
-PARIS = ZoneInfo("Europe/Paris")
+STATE_DIR = Path(__file__).resolve().parent.parent / "review" / "ig-planif"  # one account; several: STATE_DIR/<compte>
+PARIS = ZoneInfo("Europe/Paris")  # default zone, kept for callers
 CODE_LENGTH = 8
 MIN_DELAY_MINUTES = 15
 MAX_DAYS_AHEAD = 45  # le dépôt s'efface au bout de 60 jours
@@ -51,7 +53,13 @@ logger = logging.getLogger("ig_planif")
 
 
 def url(method: str, key: str, credentials: dict[str, str], extra: dict[str, str] | None = None) -> str:
-    return presign(method, key, credentials, extra=extra, bucket=BUCKET)
+    return presign(method, key, credentials, extra=extra, bucket=planif_bucket())
+
+
+def state_dir() -> Path:
+    """Records of the current account: review/ig-planif, or review/ig-planif/<compte> when there are several."""
+    name = compte()
+    return STATE_DIR / name if name else STATE_DIR
 
 
 def list_objects(prefix: str, credentials: dict[str, str]) -> dict[str, int]:
@@ -111,13 +119,13 @@ def check_video(video: Path) -> None:
         raise PublishError(f"format refusé par Meta : {stream['codec_name']}, {stream['width']} px, {fps:.1f} i/s, {seconds:.1f} s")
 
 
-def parse_date(text: str) -> datetime:
-    """Lit une date de Paris et vérifie qu'elle tient dans la fenêtre permise."""
+def parse_date(text: str, now: datetime | None = None) -> datetime:
+    """Lit une date dans le fuseau TASTECUT_TZ et vérifie qu'elle tient dans la fenêtre permise."""
     try:
-        moment = datetime.strptime(text, "%Y-%m-%d %H:%M").replace(tzinfo=PARIS)
+        moment = datetime.strptime(text, "%Y-%m-%d %H:%M").replace(tzinfo=time_zone())
     except ValueError as error:
         raise PublishError('date attendue au format "2026-11-12 18:00"') from error
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     if not now + timedelta(minutes=MIN_DELAY_MINUTES) <= moment <= now + timedelta(days=MAX_DAYS_AHEAD):
         raise PublishError(f"date à placer entre {MIN_DELAY_MINUTES} minutes et {MAX_DAYS_AHEAD} jours d'ici")
     return moment
@@ -135,7 +143,7 @@ def check_token_lasts(moment: datetime) -> None:
         logger.warning("Expiration du jeton illisible : à contrôler avec tools/ig_check.py.")
         return
     if expires and moment.timestamp() >= expires:
-        raise PublishError(f"le jeton expire avant cette date ({datetime.fromtimestamp(expires, PARIS):%d/%m/%Y}) : le renouveler d'abord")
+        raise PublishError(f"le jeton expire avant cette date ({datetime.fromtimestamp(expires, time_zone()):%d/%m/%Y}) : le renouveler d'abord")
 
 
 def check_budget(extra_bytes: int, credentials: dict[str, str], month: str) -> None:
@@ -146,12 +154,12 @@ def check_budget(extra_bytes: int, credentials: dict[str, str], month: str) -> N
 
 
 def records() -> list[dict]:
-    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(STATE_DIR.glob("*.json"))]
+    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(state_dir().glob("*.json"))]
 
 
 def save_record(record: dict) -> None:
-    STATE_DIR.mkdir(parents=True, exist_ok=True)
-    (STATE_DIR / f"{record['code']}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+    state_dir().mkdir(parents=True, exist_ok=True)
+    (state_dir() / f"{record['code']}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def job_key(record: dict) -> str:
@@ -239,7 +247,7 @@ def show(_args: argparse.Namespace) -> int:
 
 
 def cancel(args: argparse.Namespace) -> int:
-    path = STATE_DIR / f"{args.code}.json"
+    path = state_dir() / f"{args.code}.json"
     if not path.is_file():
         raise PublishError(f"code inconnu : {args.code}")
     record = json.loads(path.read_text(encoding="utf-8"))
@@ -274,7 +282,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     new = commands.add_parser("ajouter")
     new.add_argument("video")
     new.add_argument("--caption-file", required=True)
-    new.add_argument("--date", required=True, help='heure de Paris, "2026-11-12 18:00"')
+    new.add_argument("--date", required=True, help='dans le fuseau TASTECUT_TZ (Europe/Paris sans lui), "2026-11-12 18:00"')
     new.add_argument("--titre", required=True)
     new.add_argument("--thumb-offset-ms", type=int, default=0)
     new.add_argument("--cover", help="couverture JPEG ; remplace --thumb-offset-ms")
@@ -298,7 +306,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     try:
         return args.handler(args)
-    except (PublishError, AudioError, R2Error, OSError, KeyError, urllib.error.URLError) as error:
+    except (PublishError, AudioError, R2Error, SettingsError, OSError, KeyError, urllib.error.URLError) as error:
         logger.error("Échec : %s", error)
         return 1
 

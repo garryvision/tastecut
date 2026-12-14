@@ -53,12 +53,16 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/ig_publish.py` | Publie un Reel par l'API officielle, en deux temps, sans jamais afficher le jeton. |
 | `tools/ig_r2.py` | Stockage temporaire des vidéos sur Cloudflare R2 pour que Meta les récupère par video_url. |
 | `tools/ig_r2_check.py` | Diagnostique l'accès à R2 : longueur des identifiants, puis lecture, dépôt et suppression d'un petit fichier. |
+| `tools/ig_reglages.py` | Settings shared by the publishing tools: the time zone of dates and the Instagram account worked on. |
 | `tools/ig_renew.py` | Échange le jeton Meta du trousseau contre un jeton longue durée et le réenregistre. |
 | `tools/ig_stats.py` | Relève les statistiques de tous les Reels par l'API officielle et met à jour reports/instagram-statistics.md. |
 | `tools/ig_status.py` | Lit en lecture seule le quota de publication, les derniers médias et les statistiques d'un Reel. |
+| `tools/ig_workers_compte.py` | Writes the Wrangler configuration of both Workers for one more Instagram account: one Worker of each per account. |
 | `tools/import_selects.py` | Render reviewed source intervals into editable HyperFrames project assets. |
 | `tools/journee_usages.py` | What has already been taken from a filming day: montages and briefs of the system, archives the creator published themselves. |
 | `tools/lexicon.py` | The creator's transcription lexicon (lexique.json): a hint for Whisper, then corrections applied to every transcript. |
+| `tools/lot.py` | Batch of rendered montages for a validation app (contract lot/1, tools/schemas/lot-1.json). Optional. |
+| `tools/lot_envoi.py` | Sending of a batch to the validation app (tools/lot.py pousser): its address, the machine token, the HTTP calls. |
 | `tools/loudness_report.py` | Sound report of a render: loudness, dynamics, level of the background in the pauses, micro-silences. |
 | `tools/motion_curve.py` | Courbe de mouvement par seconde d'un rush vidéo, sans regarder d'image. |
 | `tools/motion_summary.py` | Résume les courbes motion/NNNN.csv (motion_curve.py) en segments calme / actif / caméra. |
@@ -82,6 +86,7 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/rush_search.py` | Search a filming day in words, on its light proxies, with a local index (SentrySearch, MLX, nothing leaves the Mac). |
 | `tools/safe_zones.py` | Draw the Reels interface zones over 9:16 control frames (hyperframes snapshot), to see what the app hides. |
 | `tools/sample_block.py` | Sample rushes in proportion to their length, plus visible changes, for logging. |
+| `tools/schema_check.py` | Checks a JSON document against a JSON Schema, with the standard library only (the subset tastecut's contracts use). |
 | `tools/shot_fallback.py` | Rescue of a chunk the provider's content filter refused (shot_log.py). |
 | `tools/shot_log.py` | Shot log of a filming day: a cloud video model watches every proxy chunk, with sound. |
 | `tools/son_prepare.py` | Prepare the sound of a montage: each voice and ambience as a WAV at a measured loudness, before mixing. |
