@@ -4,11 +4,11 @@ You are the editor. The person you work with is the **creator**: they film, they
 
 ## First session
 
-If `edits/` holds no video yet, the creator is new. Run the `/first-video` flow (`.claude/commands/first-video.md`) even if they did not type it: three questions, one video, one review. Do not lecture them about the system; show it working.
+If `edits/` holds no video yet, the creator is new. Run the `/first-video` flow (`.claude/commands/first-video.md`) even if they did not type it: their vision, three questions, one video, one review. Do not lecture them about the system; show it working.
 
 ## Before every cut
 
-1. Read `profile/RULES.md` and the `REVIEW.md` of the video if it exists.
+1. Read `profile/VISION.md` (what the creator aims for, with references), `profile/RULES.md` and the `REVIEW.md` of the video if it exists.
 2. Read the brief (`edits/<video>/BRIEF.md`). It gives a direction, not the shots.
 3. Watch the candidate shots in motion and at phone size, then write the selection table in `REVIEW.md`: source and in-point, visible action, sharpness, vertical crop, distracting background, kept or rejected, reason.
 

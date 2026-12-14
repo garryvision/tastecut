@@ -2,6 +2,17 @@
 
 This page describes the method, independent of any style. The tools implement it; the profile fills it with one person's taste.
 
+## What the system starts from
+
+Two inputs come before any footage. Without them the editor can cut cleanly and still not know what it is aiming for.
+
+| Input | Where it comes from | Where it lives | Tool |
+| --- | --- | --- | --- |
+| The creator's vision | Given by the creator: reference videos or images, and either the vibe in a few words or a written description of what they want | `profile/VISION.md`, read before every brief | (the agent) |
+| Watching the niche and around it | Detected by the system: Reels that outperform their own account, read through the Meta API; a reference is broken down shot by shot, then matched to the creator's footage | `profile/watched-accounts.md`, `review/structures/` | `veille_reels.py`, `fiche_reference.py`, `pont_structure.py` |
+
+The vision says where to go; the rules learned from feedback (`profile/RULES.md`) say what the editor learned on the way. The watch never copies a video: it gives a structure, and the bridge looks for that structure in what the creator really filmed.
+
 ## The chain of one video
 
 | Step | What happens | Tool |
@@ -42,6 +53,7 @@ These came out of months of real feedback on real videos. Each one names the fai
 | --- | --- |
 | Feedback, selection table and status of one video | `edits/<video>/REVIEW.md` (front matter: `reel`, `statut`, `versions`, `v01_postable`, `valide_le`, `preset`) |
 | The brief of one video | `edits/<video>/BRIEF.md` |
+| What the creator aims for, with references | `profile/VISION.md` |
 | Rules learned from feedback | `profile/RULES.md` |
 | Kinds of videos and when they apply | `tools/templates/presets.json` |
 | Words Whisper keeps getting wrong | `tools/lexique.json` |

@@ -1,89 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="What tastecut can do, in twelve families"><title>What tastecut can do, in twelve families</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 930" width="1200" height="930" role="img" aria-label="What tastecut starts from, two inputs, and what it can do, in twelve families"><title>What tastecut starts from, two inputs, and what it can do, in twelve families</title>
 <defs><marker id="tip-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#9198A1" stroke-width="1.6"/></marker><marker id="tip-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#FF7B72" stroke-width="1.6"/></marker></defs>
-<rect width="1200" height="760" fill="#0D1117"/>
+<rect width="1200" height="930" fill="#0D1117"/>
 <line x1="21" y1="28" x2="35" y2="28" stroke="#3D444D" stroke-width="1.2"/>
 <line x1="28" y1="21" x2="28" y2="35" stroke="#3D444D" stroke-width="1.2"/>
 <line x1="1165" y1="28" x2="1179" y2="28" stroke="#3D444D" stroke-width="1.2"/>
 <line x1="1172" y1="21" x2="1172" y2="35" stroke="#3D444D" stroke-width="1.2"/>
-<line x1="21" y1="732" x2="35" y2="732" stroke="#3D444D" stroke-width="1.2"/>
-<line x1="28" y1="725" x2="28" y2="739" stroke="#3D444D" stroke-width="1.2"/>
-<line x1="1165" y1="732" x2="1179" y2="732" stroke="#3D444D" stroke-width="1.2"/>
-<line x1="1172" y1="725" x2="1172" y2="739" stroke="#3D444D" stroke-width="1.2"/>
-<path d="M 482.0 351 C 458.0 351, 458.0 106, 434 106" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="434" cy="106" r="3" fill="#9198A1"/>
-<text x="420.0" y="112.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Look</text>
-<text x="420.0" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">4K proxy workflow</text>
-<text x="420.0" y="154.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">motion curves, b-roll</text>
-<text x="420.0" y="172.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">search footage in words</text>
-<path d="M 482.0 351 C 458.0 351, 458.0 204, 434 204" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="434" cy="204" r="3" fill="#9198A1"/>
-<text x="420.0" y="210.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Hear</text>
-<text x="420.0" y="234.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">voice detection first</text>
-<text x="420.0" y="252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">word-level timestamps</text>
-<text x="420.0" y="270.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">your vocabulary, speech flubs</text>
-<path d="M 482.0 351 C 458.0 351, 458.0 302, 434 302" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="434" cy="302" r="3" fill="#9198A1"/>
-<text x="420.0" y="308.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Decide</text>
-<text x="420.0" y="332.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">kinds of videos (presets)</text>
-<text x="420.0" y="350.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">chapters and fact sheets</text>
-<text x="420.0" y="368.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">a one-page brief</text>
-<path d="M 482.0 351 C 458.0 351, 458.0 400, 434 400" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="434" cy="400" r="3" fill="#9198A1"/>
-<text x="420.0" y="406.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Frame</text>
-<text x="420.0" y="430.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">selects cut from the 4K</text>
-<text x="420.0" y="448.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">smart 9:16 reframing</text>
-<text x="420.0" y="466.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">timelapses, stabilisation</text>
-<path d="M 482.0 351 C 458.0 351, 458.0 498, 434 498" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="434" cy="498" r="3" fill="#9198A1"/>
-<text x="420.0" y="504.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Build</text>
-<text x="420.0" y="528.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">plan.json to HyperFrames</text>
-<text x="420.0" y="546.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">captions, L and J cuts</text>
-<text x="420.0" y="564.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">titles, cards, slow zooms</text>
-<path d="M 482.0 351 C 458.0 351, 458.0 596, 434 596" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="434" cy="596" r="3" fill="#9198A1"/>
-<text x="420.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Colour</text>
-<text x="420.0" y="626.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">log to Rec.709</text>
-<text x="420.0" y="644.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">primary per session</text>
-<text x="420.0" y="662.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">looks and your own LUTs</text>
-<path d="M 718.0 351 C 742.0 351, 742.0 106, 766 106" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="766" cy="106" r="3" fill="#9198A1"/>
-<text x="780.0" y="112.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Sound</text>
-<text x="780.0" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">voice isolation</text>
-<text x="780.0" y="154.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">per-voice loudness</text>
-<text x="780.0" y="172.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">−14 LUFS master, reports</text>
-<path d="M 718.0 351 C 742.0 351, 742.0 204, 766 204" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="766" cy="204" r="3" fill="#9198A1"/>
-<text x="780.0" y="210.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Check</text>
-<text x="780.0" y="234.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">about thirty lint checks</text>
-<text x="780.0" y="252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">an approval sheet</text>
-<text x="780.0" y="270.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">a fresh-context checker</text>
-<path d="M 718.0 351 C 742.0 351, 742.0 302, 766 302" fill="none" stroke="#FF7B72" stroke-width="1.2"/>
-<circle cx="766" cy="302" r="3" fill="#FF7B72"/>
-<text x="780.0" y="308.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#FF7B72" text-anchor="start" letter-spacing="0">Learn</text>
-<text x="780.0" y="332.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">review sessions, verdicts</text>
-<text x="780.0" y="350.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">feedback families</text>
-<text x="780.0" y="368.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">registry, opening tests</text>
-<path d="M 718.0 351 C 742.0 351, 742.0 400, 766 400" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="766" cy="400" r="3" fill="#9198A1"/>
-<text x="780.0" y="406.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Publish</text>
-<text x="780.0" y="430.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">review page per day</text>
-<text x="780.0" y="448.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">covers, descriptions</text>
-<text x="780.0" y="466.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">trial Reels, scheduled</text>
-<path d="M 718.0 351 C 742.0 351, 742.0 498, 766 498" fill="none" stroke="#FF7B72" stroke-width="1.2"/>
-<circle cx="766" cy="498" r="3" fill="#FF7B72"/>
-<text x="780.0" y="504.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#FF7B72" text-anchor="start" letter-spacing="0">Measure</text>
-<text x="780.0" y="528.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">daily statistics</text>
-<text x="780.0" y="546.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">funnel stage per Reel</text>
-<text x="780.0" y="564.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">A/B tests for small accounts</text>
-<path d="M 718.0 351 C 742.0 351, 742.0 596, 766 596" fill="none" stroke="#3D444D" stroke-width="1.2"/>
-<circle cx="766" cy="596" r="3" fill="#9198A1"/>
-<text x="780.0" y="602.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Run</text>
-<text x="780.0" y="626.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">one heavy step at a time</text>
-<text x="780.0" y="644.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">caches, render reuse</text>
-<text x="780.0" y="662.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">pinned HyperFrames</text>
-<text x="600.0" y="355.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F0F6FC" text-anchor="middle" letter-spacing="-0.6">tastecut</text>
-<text x="600.0" y="381.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">from a day of footage</text>
-<text x="600.0" y="399.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">to a posted, measured video</text>
-<line x1="70" y1="708" x2="1130" y2="708" stroke="#3D444D" stroke-width="1"/>
-<text x="70.0" y="736.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FF7B72" text-anchor="start" letter-spacing="0">In red: the families that learn, from you and from your viewers</text>
+<line x1="21" y1="902" x2="35" y2="902" stroke="#3D444D" stroke-width="1.2"/>
+<line x1="28" y1="895" x2="28" y2="909" stroke="#3D444D" stroke-width="1.2"/>
+<line x1="1165" y1="902" x2="1179" y2="902" stroke="#3D444D" stroke-width="1.2"/>
+<line x1="1172" y1="895" x2="1172" y2="909" stroke="#3D444D" stroke-width="1.2"/>
+<text x="600.0" y="96.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#9198A1" text-anchor="middle" letter-spacing="0">What it starts from</text>
+<text x="460.0" y="132.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="middle" letter-spacing="0">Your vision</text>
+<text x="460.0" y="156.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">reference videos and images</text>
+<text x="460.0" y="174.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">the vibe, or a written description</text>
+<text x="460.0" y="192.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">given by you: profile/VISION.md</text>
+<path d="M 460.0 214 C 460.0 290, 566.0 371, 566.0 477" fill="none" stroke="#9198A1" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<text x="740.0" y="132.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="middle" letter-spacing="0">Watch</text>
+<text x="740.0" y="156.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">Reels in your niche and around it</text>
+<text x="740.0" y="174.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">references broken down, then</text>
+<text x="740.0" y="192.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">matched to your footage (Meta API)</text>
+<path d="M 740.0 214 C 740.0 290, 634.0 371, 634.0 477" fill="none" stroke="#9198A1" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<path d="M 482.0 521 C 458.0 521, 458.0 276, 434 276" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="434" cy="276" r="3" fill="#9198A1"/>
+<text x="420.0" y="282.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Look</text>
+<text x="420.0" y="306.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">4K proxy workflow</text>
+<text x="420.0" y="324.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">motion curves, b-roll</text>
+<text x="420.0" y="342.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">search footage in words</text>
+<path d="M 482.0 521 C 458.0 521, 458.0 374, 434 374" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="434" cy="374" r="3" fill="#9198A1"/>
+<text x="420.0" y="380.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Hear</text>
+<text x="420.0" y="404.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">voice detection first</text>
+<text x="420.0" y="422.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">word-level timestamps</text>
+<text x="420.0" y="440.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">your vocabulary, speech flubs</text>
+<path d="M 482.0 521 C 458.0 521, 458.0 472, 434 472" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="434" cy="472" r="3" fill="#9198A1"/>
+<text x="420.0" y="478.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Decide</text>
+<text x="420.0" y="502.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">kinds of videos (presets)</text>
+<text x="420.0" y="520.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">chapters and fact sheets</text>
+<text x="420.0" y="538.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">a one-page brief</text>
+<path d="M 482.0 521 C 458.0 521, 458.0 570, 434 570" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="434" cy="570" r="3" fill="#9198A1"/>
+<text x="420.0" y="576.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Frame</text>
+<text x="420.0" y="600.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">selects cut from the 4K</text>
+<text x="420.0" y="618.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">smart 9:16 reframing</text>
+<text x="420.0" y="636.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">timelapses, stabilisation</text>
+<path d="M 482.0 521 C 458.0 521, 458.0 668, 434 668" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="434" cy="668" r="3" fill="#9198A1"/>
+<text x="420.0" y="674.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Build</text>
+<text x="420.0" y="698.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">plan.json to HyperFrames</text>
+<text x="420.0" y="716.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">captions, L and J cuts</text>
+<text x="420.0" y="734.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">titles, cards, slow zooms</text>
+<path d="M 482.0 521 C 458.0 521, 458.0 766, 434 766" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="434" cy="766" r="3" fill="#9198A1"/>
+<text x="420.0" y="772.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="end" letter-spacing="0">Colour</text>
+<text x="420.0" y="796.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">log to Rec.709</text>
+<text x="420.0" y="814.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">primary per session</text>
+<text x="420.0" y="832.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="end" letter-spacing="0">looks and your own LUTs</text>
+<path d="M 718.0 521 C 742.0 521, 742.0 276, 766 276" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="766" cy="276" r="3" fill="#9198A1"/>
+<text x="780.0" y="282.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Sound</text>
+<text x="780.0" y="306.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">voice isolation</text>
+<text x="780.0" y="324.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">per-voice loudness</text>
+<text x="780.0" y="342.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">−14 LUFS master, reports</text>
+<path d="M 718.0 521 C 742.0 521, 742.0 374, 766 374" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="766" cy="374" r="3" fill="#9198A1"/>
+<text x="780.0" y="380.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Check</text>
+<text x="780.0" y="404.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">about thirty lint checks</text>
+<text x="780.0" y="422.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">an approval sheet</text>
+<text x="780.0" y="440.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">a fresh-context checker</text>
+<path d="M 718.0 521 C 742.0 521, 742.0 472, 766 472" fill="none" stroke="#FF7B72" stroke-width="1.2"/>
+<circle cx="766" cy="472" r="3" fill="#FF7B72"/>
+<text x="780.0" y="478.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#FF7B72" text-anchor="start" letter-spacing="0">Learn</text>
+<text x="780.0" y="502.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">review sessions, verdicts</text>
+<text x="780.0" y="520.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">feedback families</text>
+<text x="780.0" y="538.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">registry, opening tests</text>
+<path d="M 718.0 521 C 742.0 521, 742.0 570, 766 570" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="766" cy="570" r="3" fill="#9198A1"/>
+<text x="780.0" y="576.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Publish</text>
+<text x="780.0" y="600.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">review page per day</text>
+<text x="780.0" y="618.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">covers, descriptions</text>
+<text x="780.0" y="636.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">trial Reels, scheduled</text>
+<path d="M 718.0 521 C 742.0 521, 742.0 668, 766 668" fill="none" stroke="#FF7B72" stroke-width="1.2"/>
+<circle cx="766" cy="668" r="3" fill="#FF7B72"/>
+<text x="780.0" y="674.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#FF7B72" text-anchor="start" letter-spacing="0">Measure</text>
+<text x="780.0" y="698.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">daily statistics</text>
+<text x="780.0" y="716.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">funnel stage per Reel</text>
+<text x="780.0" y="734.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">A/B tests for small accounts</text>
+<path d="M 718.0 521 C 742.0 521, 742.0 766, 766 766" fill="none" stroke="#3D444D" stroke-width="1.2"/>
+<circle cx="766" cy="766" r="3" fill="#9198A1"/>
+<text x="780.0" y="772.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="650" fill="#F0F6FC" text-anchor="start" letter-spacing="0">Run</text>
+<text x="780.0" y="796.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">one heavy step at a time</text>
+<text x="780.0" y="814.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">caches, render reuse</text>
+<text x="780.0" y="832.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="start" letter-spacing="0">pinned HyperFrames</text>
+<text x="600.0" y="525.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F0F6FC" text-anchor="middle" letter-spacing="-0.6">tastecut</text>
+<text x="600.0" y="551.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">from a day of footage</text>
+<text x="600.0" y="569.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9198A1" text-anchor="middle" letter-spacing="0">to a posted, measured video</text>
+<line x1="70" y1="878" x2="1130" y2="878" stroke="#3D444D" stroke-width="1"/>
+<text x="70.0" y="906.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FF7B72" text-anchor="start" letter-spacing="0">In red: the families that learn, from you and from your viewers</text>
 </svg>

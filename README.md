@@ -41,6 +41,12 @@ Turning a day of footage into a 30-second video takes hours, and most of that ti
 - **Speech flubs**: stutters, false starts, repeated phrases and multiple takes are listed for review, never cut automatically.
 - **Music detection** (advanced, optional): separates voice from music second by second and transcribes the isolated voice.
 
+### Start from your vision and from what works
+- **Your vision**: reference videos or images, and the vibe in a few words or a written description of what you want. Asked once at the start, kept in `profile/VISION.md`, read before every brief.
+- **Reference breakdowns**: a Reel you admire is broken down shot by shot (opening, rhythm, text, sound) with its measures filled in, then a bridge looks in your own footage for what could carry the same structure.
+- **Hook sentences**: the sentences you said while filming that could open a video, found in the transcripts and kept or dropped by you.
+- **A catalogue of your footage**: every moment described in text with a controlled vocabulary, a map of each filming day and of what was already taken from it, and a reserve of the best unused moments.
+
 ### Decide what to make
 - **Kinds of videos** (presets): fourteen ship with the example profile, from "strong sentence to camera" and "gesture then result" to "steps of a work", "material observation" or "a dynamic day". Each one says when it applies, what to check, its layouts, length, structure and rules. New ones start as `a_tester`; only you mark one `valide`.
 - **Chapters of the day** before ideas: place, time, people, what happens, then the videos each chapter can carry.
@@ -105,7 +111,8 @@ More: [docs/how-to/work-on-sound.md](docs/how-to/work-on-sound.md).
 - **Scheduling, Mac off**: a Cloudflare Worker publishes trial Reels at the planned time, refuses a file that differs from the validated one, never publishes more than six hours late, and alerts your phone.
 - **Statistics every day**: views, reach, watch time, skip rate, shares, saves and followers, per Reel and per account, kept as dated rows that are never rewritten (the API forgets after 30 days; your files do not). A second Worker takes the reading while the Mac sleeps, and a weekly report is written on Sundays: numbers only, no advice.
 - **Learning from real views**: each Reel judged on the indicator of its funnel stage (discovery, relationship, conversion), openings, formats and music compared on real views, and A/B tests counted with a protocol built for small accounts, where one Reel is one observation.
-- **Watching other accounts**: the Reels that outperform their own account's median, among the accounts you follow.
+- **Watching other accounts**, in your niche and around it: the Reels that outperform their own account's median, among the accounts you follow, ready to be broken down as references.
+- **Trending sounds**: the week's trending sounds from the Instagram library, and publishing with a sound and collaborators.
 
 Set up: [docs/how-to/publish-to-instagram.md](docs/how-to/publish-to-instagram.md). The research behind each choice (trial Reels, the recommendation system, openings, A/B tests with few views, music rights, safe zones): [docs/explanation/publishing-research.md](docs/explanation/publishing-research.md).
 
@@ -146,6 +153,7 @@ The shipped **documentary studio** profile is one taste among many. Everything t
 
 | To change… | Edit | Guide |
 | --- | --- | --- |
+| What you aim for, with references | `profile/VISION.md` | [make-your-profile](docs/how-to/make-your-profile.md) |
 | Your rules | `profile/RULES.md` | [make-your-profile](docs/how-to/make-your-profile.md) |
 | The kinds of videos you make | `tools/templates/presets.json` | [create-a-video-template](docs/how-to/create-a-video-template.md) |
 | Colour | a look file in `tools/templates/`, your LUTs in `tools/templates/luts/` | [use-your-own-lut](docs/how-to/use-your-own-lut.md) |
@@ -190,7 +198,7 @@ Then, in Claude Code (with another agent, ask it to follow `.claude/commands/fir
 /first-video ~/Movies/my-shoot
 ```
 
-The agent asks you three questions about the video you want, looks at your footage, proposes an angle, writes a brief, cuts a first version, checks it, renders it and asks for your feedback. Plan about an hour, most of it rendering and watching.
+The agent asks for your vision (a few references, the vibe or a description of what you want), then three questions about the video, looks at your footage, proposes an angle, writes a brief, cuts a first version, checks it, renders it and asks for your feedback. Plan about an hour, most of it rendering and watching.
 
 ## Requirements
 
@@ -210,7 +218,7 @@ docs/             documentation, sorted by need (tutorial, how-to, reference, ex
   decisions/      why the system is built this way, one decision per file
   diagrams/       the diagrams of this page, light and dark, English and French
 edits/            one folder per video: BRIEF.md, plan.json, REVIEW.md, renders
-profile/          your taste: RULES.md, read by the adversarial check; the accounts you watch
+profile/          your taste: VISION.md, what you aim for; RULES.md, read by the adversarial check; the accounts you watch
 tools/            about eighty Python tools, each documented in its docstring (--help)
   ig_*_worker/    the two Cloudflare Workers: scheduled publishing, readings while the Mac sleeps
 reels/, reports/  created when you publish: one note per Reel, statistics, weekly reports (kept out of Git)

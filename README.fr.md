@@ -16,6 +16,7 @@ Un monteur IA qui apprend ton goût à partir de tes retours. Ce guide t'emmène
 
 - **Regarder une journée de rushes sans les abîmer** : planches du jour, proxys légers pour ne jamais faire lire la 4K à l'agent (chaque note renvoie à la seconde exacte du fichier 4K), courbe de mouvement de chaque rush pour trouver l'action sans ouvrir une image, repérage des plans d'illustration, et recherche dans tes rushes avec des mots (« le moment où je soulève la toile »), en local.
 - **Entendre ce qui est dit** : détection de la voix d'abord, Whisper seulement sur la parole (sinon il invente du texte sur le silence et la musique), mots horodatés, ton vocabulaire appris (chaque erreur signalée est corrigée pour toujours), ratés de parole repérés, musique séparée de la voix.
+- **Partir de ta vision et de ce qui marche** : tes références (vidéos, images) et ce que tu veux, en quelques mots de vibes ou en texte explicatif, gardés dans `profile/VISION.md` et lus avant chaque brief ; la veille dans ta niche et autour, par l'API Meta ; des Reels de référence démontés plan par plan puis reliés à tes propres rushes ; les phrases-accroches dites pendant le tournage ; un catalogue de tes rushes et une réserve des meilleurs moments pas encore utilisés.
 - **Décider quoi monter** : des types de vidéos déclenchés par ce qui a été filmé (14 dans le profil d'exemple), les chapitres de la journée, une fiche de faits vérifiée par le lint, un brief d'une page par vidéo.
 - **Choisir et cadrer** : tableau des plans retenus et rejetés avec leurs raisons, extraits tirés de la 4K pour qu'un recadrage vertical reste net, recadrage 9:16 proposé plan par plan, déclinaison verticale automatique d'un montage horizontal, accélérés tirés directement de la 4K, analyse et stabilisation des plans à la main.
 - **Monter** : sous-titres mot à mot, coupes en L et en J, fondus, zooms très lents, cartes de citation, légendes de carnet, titres, mots chocs, images incrustées, cadre, brûlures de pellicule, et plusieurs mises en page verticales.
@@ -42,7 +43,7 @@ Dis-le avec tes mots, l'agent le range au bon endroit : un plan qui saute, un te
   <img alt="Le moteur lit ton profil de goût avant chaque montage ; tes mots le tiennent à jour" src="docs/diagrams/taste-profile-fr-light.svg">
 </picture>
 
-Tes règles (`profile/RULES.md`), tes types de vidéos (`tools/templates/presets.json`), ton look et tes LUT, tes niveaux sonores, ton vocabulaire, le style des sous-titres, les contrôles automatiques et ce que cherche le vérificateur. Pas besoin de toucher aux fichiers : dis à l'agent ce que tu veux, il les adapte avec toi. Guides : [docs/README.md](docs/README.md).
+Ta vision (`profile/VISION.md`), tes règles (`profile/RULES.md`), tes types de vidéos (`tools/templates/presets.json`), ton look et tes LUT, tes niveaux sonores, ton vocabulaire, le style des sous-titres, les contrôles automatiques et ce que cherche le vérificateur. Pas besoin de toucher aux fichiers : dis à l'agent ce que tu veux, il les adapte avec toi. Guides : [docs/README.md](docs/README.md).
 
 ## Avec quel agent
 
@@ -80,13 +81,14 @@ claude
 
 Voici ce qui se passe :
 
-1. **Trois questions** sur la vidéo que tu veux : pour qui, ce qu'on doit ressentir, et un exemple de vidéo que tu aimes.
-2. **Planche de la journée** : une vignette par rush, les sons, la parole transcrite. Tes fichiers sont lus, jamais modifiés.
-3. **Un angle et un brief** d'une page. Tu valides ou tu corriges.
-4. **Le montage** : l'agent choisit les plans et note pourquoi dans `edits/<nom>/REVIEW.md`, écrit `plan.json`, construit la composition HyperFrames et la vérifie avec les règles.
-5. **Une vérification adverse** : un Claude neuf, qui n'a pas fait le montage, cherche les raisons de le refuser.
-6. **Le rendu** : un MP4 dans `edits/<nom>/renders/`.
-7. **Ton retour**, dit avec tes mots. Il est noté mot pour mot. C'est là que le système commence à apprendre.
+1. **Ta vision**, une fois : quelques références (vidéos, images) et ce que tu veux, en vibes ou en texte explicatif, gardées dans `profile/VISION.md`.
+2. **Trois questions** sur la vidéo que tu veux : pour qui, ce qu'on doit ressentir, et de quelle référence elle se rapproche.
+3. **Planche de la journée** : une vignette par rush, les sons, la parole transcrite. Tes fichiers sont lus, jamais modifiés.
+4. **Un angle et un brief** d'une page. Tu valides ou tu corriges.
+5. **Le montage** : l'agent choisit les plans et note pourquoi dans `edits/<nom>/REVIEW.md`, écrit `plan.json`, construit la composition HyperFrames et la vérifie avec les règles.
+6. **Une vérification adverse** : un Claude neuf, qui n'a pas fait le montage, cherche les raisons de le refuser.
+7. **Le rendu** : un MP4 dans `edits/<nom>/renders/`.
+8. **Ton retour**, dit avec tes mots. Il est noté mot pour mot. C'est là que le système commence à apprendre.
 
 ## 3. Après le premier retour
 
