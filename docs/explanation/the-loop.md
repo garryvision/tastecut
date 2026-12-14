@@ -4,6 +4,11 @@ This page describes the method, independent of any style. The tools implement it
 
 ## What the system starts from
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/inputs-dark.svg">
+  <img alt="Two inputs come before any footage: the vision you give, and a watch of your niche whose references are broken down and matched to your own footage; both are read before every brief" src="../diagrams/inputs-light.svg">
+</picture>
+
 Two inputs come before any footage. Without them the editor can cut cleanly and still not know what it is aiming for.
 
 | Input | Where it comes from | Where it lives | Tool |
@@ -14,6 +19,11 @@ Two inputs come before any footage. Without them the editor can cut cleanly and 
 The vision says where to go; the rules learned from feedback (`profile/RULES.md`) say what the editor learned on the way. The watch never copies a video: it gives a structure, and the bridge looks for that structure in what the creator really filmed.
 
 ## The chain of one video
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/edit-chain-dark.svg">
+  <img alt="The chain of one video: look, chapters, brief, select, plan, render, with your rules read before every brief and every plan" src="../diagrams/edit-chain-light.svg">
+</picture>
 
 | Step | What happens | Tool |
 | --- | --- | --- |
@@ -30,6 +40,11 @@ The vision says where to go; the rules learned from feedback (`profile/RULES.md`
 | 11. Learn | Remarks are sorted into families. The registry measures whether first versions get better. | `retours.py`, `registre.py` |
 
 ## Principles
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../diagrams/taste-loop-dark.svg">
+  <img alt="The taste loop: your exact words are kept, a remark said twice becomes a rule, a measurable rule becomes a check, and the next cut reads your taste profile before it starts" src="../diagrams/taste-loop-light.svg">
+</picture>
 
 These came out of months of real feedback on real videos. Each one names the failure it prevents.
 

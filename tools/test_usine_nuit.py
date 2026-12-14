@@ -63,11 +63,19 @@ class NightFactoryTest(unittest.TestCase):
 
     def test_a_failure_stops_the_night_and_is_recorded(self) -> None:
         self.fail_at = "transcription"
+        usine_nuit.RAW_ROOT.mkdir(parents=True)  # disk present
         state = {"depuis": time.time(), "jours": {}}
         self.assertFalse(usine_nuit.process_day(state, "2026-12-20", now_mode=True))
         record = state["jours"]["2026-12-20"]
         self.assertEqual((set(record["faites"]), record["echec"]["etape"]), ({"proxies"}, "transcription"))
         self.assertTrue(self.sent[-1][1], "l'échec doit être notifié comme tel")
+
+    def test_a_disk_unplugged_in_the_night_makes_the_proxies_wait_without_failing(self) -> None:
+        state = {"depuis": time.time(), "jours": {}}  # disk=True at the start of the night, the folder is gone now
+        self.assertTrue(usine_nuit.process_day(state, "2026-12-20", now_mode=True, disk=True))
+        record = state["jours"]["2026-12-20"]
+        self.assertNotIn("echec", record)
+        self.assertEqual(set(record["faites"]), {"transcription", "planches"})
 
     def test_without_disk_a_day_with_proxies_does_the_rest(self) -> None:
         usine_nuit.steps = lambda day: [(name, ["sh", "-c", f"echo {day}-{name} >> {self.out}"])

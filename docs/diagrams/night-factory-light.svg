@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="The night factory: a day plugged in the evening is ready by morning, proxies, words, shot notes, sheets, fact sheet and catalogue done while you sleep"><title>The night factory: a day plugged in the evening is ready by morning, proxies, words, shot notes, sheets, fact sheet and catalogue done while you sleep</title>
+<defs><marker id="tip-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#59636E" stroke-width="1.6"/></marker><marker id="tip-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#CF222E" stroke-width="1.6"/></marker></defs>
+<rect width="1200" height="430" fill="#FFFFFF"/>
+<line x1="21" y1="28" x2="35" y2="28" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="28" y1="21" x2="28" y2="35" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1165" y1="28" x2="1179" y2="28" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1172" y1="21" x2="1172" y2="35" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="21" y1="402" x2="35" y2="402" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="28" y1="395" x2="28" y2="409" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1165" y1="402" x2="1179" y2="402" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1172" y1="395" x2="1172" y2="409" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="70.0" y="74.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">evening</text>
+<text x="535.0" y="74.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#59636E" text-anchor="middle" letter-spacing="1">night</text>
+<text x="1000.0" y="74.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">morning</text>
+<path d="M 250 92 L 250 86 L 820 86 L 820 92" fill="none" stroke="#D1D9E0" stroke-width="1.2"/>
+<circle cx="70" cy="120" r="5" fill="#1F2328"/>
+<circle cx="256" cy="120" r="5" fill="#1F2328"/>
+<circle cx="442" cy="120" r="5" fill="#1F2328"/>
+<circle cx="628" cy="120" r="5" fill="#1F2328"/>
+<circle cx="814" cy="120" r="5" fill="#1F2328"/>
+<circle cx="1000" cy="120" r="5" fill="#1F2328"/>
+<line x1="80.0" y1="120.0" x2="244.0" y2="120.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="127.6" y="110.0" width="70.8" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="163.0" y="123.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">4K clips</text>
+<line x1="266.0" y1="120.0" x2="430.0" y2="120.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="316.9" y="110.0" width="64.2" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="349.0" y="123.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">proxies</text>
+<line x1="452.0" y1="120.0" x2="616.0" y2="120.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="509.5" y="110.0" width="51.0" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="535.0" y="123.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">words</text>
+<line x1="638.0" y1="120.0" x2="802.0" y2="120.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="679.0" y="110.0" width="84.0" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="721.0" y="123.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">shot notes</text>
+<line x1="824.0" y1="120.0" x2="988.0" y2="120.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="861.7" y="110.0" width="90.6" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="907.0" y="123.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">a ready day</text>
+<text x="70.0" y="158.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#CF222E" text-anchor="start" letter-spacing="1">01</text>
+<text x="70.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Plug in</text>
+<text x="70.0" y="208.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">a day of footage</text>
+<text x="70.0" y="226.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">in the evening</text>
+<text x="256.0" y="158.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">02</text>
+<text x="256.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Proxies</text>
+<text x="256.0" y="208.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">360p, 2 frames a second</text>
+<text x="256.0" y="226.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">log to Rec.709</text>
+<text x="256.0" y="244.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">rush_proxy.py</text>
+<text x="442.0" y="158.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">03</text>
+<text x="442.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Words</text>
+<text x="442.0" y="208.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">Whisper on speech</text>
+<text x="442.0" y="226.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">each word timed</text>
+<text x="442.0" y="244.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">transcribe_proxies.py</text>
+<text x="628.0" y="158.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">04</text>
+<text x="628.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Shot notes</text>
+<text x="628.0" y="208.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">every clip described</text>
+<text x="628.0" y="226.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">by a video model</text>
+<text x="628.0" y="244.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">shot_log.py</text>
+<text x="814.0" y="158.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">05</text>
+<text x="814.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Catalogue</text>
+<text x="814.0" y="208.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">sheets, fact sheet,</text>
+<text x="814.0" y="226.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">reserve of moments</text>
+<text x="814.0" y="244.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">catalogue.py</text>
+<text x="1000.0" y="158.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#CF222E" text-anchor="start" letter-spacing="1">06</text>
+<text x="1000.0" y="186.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Ready</text>
+<text x="1000.0" y="208.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">a notification:</text>
+<text x="1000.0" y="226.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">you can cut</text>
+<line x1="70" y1="276" x2="1130" y2="276" stroke="#D1D9E0" stroke-width="1"/>
+<text x="70.0" y="310.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Mains power only</text>
+<text x="70.0" y="332.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">the Mac stays awake while it works</text>
+<text x="335.0" y="310.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Stops at a set hour</text>
+<text x="335.0" y="332.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">no new step after it</text>
+<text x="600.0" y="310.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Your step first</text>
+<text x="600.0" y="332.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">it jumps the heavy-step queue</text>
+<text x="865.0" y="310.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Disk unplugged</text>
+<text x="865.0" y="332.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">nothing fails; it waits for it</text>
+<line x1="70" y1="378" x2="1130" y2="378" stroke="#D1D9E0" stroke-width="1"/>
+<text x="70.0" y="406.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">tools/usine_nuit.py, every night · shot notes about $0.09 per hour of footage</text>
+<text x="1130.0" y="406.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#CF222E" text-anchor="end" letter-spacing="0">In red: what you do; the rest runs while you sleep</text>
+</svg>

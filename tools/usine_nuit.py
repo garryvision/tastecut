@@ -1,32 +1,28 @@
 #!/usr/bin/env python3
 """The night factory (chantier D1, 13 December 2026): a new filming day is ready for orchestration in the morning.
 
-Each night at NIGHT_HOUR (launchd, `installer`), for every day of 01_RAW that arrived since the factory was installed
-(or was added by hand), the steps that are not done yet run one after the other, at priority « nuit » in the
-heavy-step queue (a step the creator waits for always passes first):
-  1. proxies        rush_proxy.py (360p, 2 i/s, D-Log M → Rec.709)       derush/<day>/proxies.json
-  2. transcription  transcribe_proxies.py (whisper on the proxies)          derush/<day>/words/
-  3. planches       proxy_sheets.py (contact sheets)                        derush/<day>/planches/
-  3b. description   shot_log.py, Qwen4 with the Whisper words (OpenRouter, about 0,09 $ per hour of rushes;
-                    The creator agreed on 14 December 2026)                    derush/<day>/shotlog-*.json
-  4. index          rush_search.py index (SentrySearch), off: INDEX_AT_NIGHT  ~/.sentrysearch
-  5. faits          faits.py, a fact sheet with every rush and its time     derush/<day>/FAITS.md
-  6. catalogue      catalogue.py construire: the day's moments in the rush catalogue  derush/catalogue.sqlite
-Undated folders (2025, 14 December 2026): key `YYYY-<folder>` as in carte_rushs.py, added by hand; every video
-(rush_proxy.py --tout), proxies always redone (cached chunks kept), no fact sheet; dated days go first.
-After the days: reserve_vues.py construire --images, the pool of the best moments across all days (review/reserve-vues.md).
-Without the rush disk (13 December 2026), a day whose proxies are already on the Mac still gets its transcription,
-contact sheets and index; its proxies and fact sheet wait for the disk (they read the DJI files). It only starts on mains power, keeps the Mac awake while it works (caffeinate), starts no new step after STOP_HOUR,
-and sends one notification per day ready or step failed. State: review/usine-nuit/etat.json.
+Each night at NIGHT_HOUR h 15 (launchd, `installer`), for every day of 01_RAW that arrived since the install (or added
+by hand), the missing steps run in turn at priority « nuit » in the heavy-step queue (a step the creator waits for passes first):
+  proxies        rush_proxy.py (360p, 2 i/s, D-Log M → Rec.709)          derush/<day>/proxies.json
+  transcription  transcribe_proxies.py (whisper on the proxies)           derush/<day>/words/
+  description    shot_log.py, Qwen4 with the Whisper words (OpenRouter, about 0,09 $ per hour of rushes, agreed by
+                 The creator on 14 December 2026)                            derush/<day>/shotlog-*.json
+  planches       proxy_sheets.py (contact sheets)                         derush/<day>/planches/
+  index          rush_search.py index (SentrySearch), off: INDEX_AT_NIGHT
+  faits          a fact sheet with every rush and its time                derush/<day>/FAITS.md
+  catalogue      catalogue.py construire (the rush catalogue)             derush/catalogue.sqlite
+Undated folders (2025): key `YYYY-<folder>` as in carte_rushs.py, added by hand, every video, no fact sheet; dated days
+first. After the days: reserve_vues.py construire --images (review/reserve-vues.md).
+Rush disk (usine_disque.py, 13-14 December 2026): proxies and fact sheet read the DJI files, checked before each such
+step (a disk unplugged in the night fails nothing); without it, a day whose proxies are on the Mac does the rest. What
+waits for the disk shows in `etat`, in a notification when the night starts without it, and at 21 h 30 (`rappel`).
+Mains power only, caffeinate while working, no new step after STOP_HOUR, one notification per day ready or step failed.
+State: review/usine-nuit/etat.json.
 
-    python3 -I tools/usine_nuit.py etat                     # days waiting and done, step by step
-    python3 -I tools/usine_nuit.py ajouter 2026-12-14       # a day to process (also an older one)
-    python3 -I tools/usine_nuit.py ajouter "2025-ASIE DERUSH ALAN"   # an undated folder, key as in carte_rushs.py
+    python3 -I tools/usine_nuit.py etat | ajouter <AAAA-MM-JJ | "2025-<dossier>"> | installer | rappel | installer-rappel
     python3 -I tools/usine_nuit.py nuit [--essai] [--maintenant]   # --essai: plan only; --maintenant: now, any hour
-    python3 -I tools/usine_nuit.py installer                # launchd agent com.tastecut.night-factory at NIGHT_HOUR
 
-The Mac must be awake at NIGHT_HOUR (launchd runs a missed job at the next wake). Not done here: stability of each
-rush (needs 30 i/s, the proxies have 2) and montages at night (only once fact sheets have raised the v01 rate).
+Not done here: stability of each rush (needs 30 i/s, the proxies have 2) and montages at night.
 """
 
 from __future__ import annotations
@@ -46,6 +42,7 @@ TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 from faits import RAW_ROOT, init_sheet  # noqa: E402
+import usine_disque  # noqa: E402
 
 STATE = ROOT / "review/usine-nuit/etat.json"
 LOG = ROOT / "review/usine-nuit/nuit.log"
@@ -53,7 +50,6 @@ NIGHT_HOUR = 1
 STOP_HOUR = 8            # no new step from 8 h: the Mac is the creator's in the day
 NIGHT_START = 22         # the night window opens at 22 h
 PRIORITY_ENV = {"ATELIER_HEAVY_PRIORITE": "nuit"}
-DAY_DIR_LEN = 5          # MM_DD
 SECONDS_PER_HOUR = 3600
 DISK_STEPS = ("proxies", "faits")   # read the DJI files of 01_RAW
 DERUSH = ROOT / "derush"
@@ -115,21 +111,8 @@ def save_state(state: dict) -> None:
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def new_days(since: float) -> list[str]:
-    """Days of 01_RAW holding a DJI file written after `since` (the factory's installation)."""
-    found = []
-    year_from = datetime.fromtimestamp(since).year
-    for year in sorted(p for p in RAW_ROOT.glob("[0-9][0-9][0-9][0-9]") if int(p.name) >= year_from):
-        for folder in sorted(year.glob("*/*")):
-            if len(folder.name) != DAY_DIR_LEN or "_" not in folder.name:
-                continue
-            if any(f.stat().st_mtime > since for f in folder.glob("DJI_*")):
-                found.append(f"{year.name}-{folder.name[:2]}-{folder.name[3:]}")
-    return found
-
-
 def pending(state: dict) -> list[str]:
-    days = set(state["jours"]) | (set(new_days(state["depuis"])) if RAW_ROOT.exists() else set())
+    days = set(state["jours"]) | (set(usine_disque.new_days(RAW_ROOT, state["depuis"])) if RAW_ROOT.exists() else set())
     return sorted((d for d in days if not all(s in state["jours"].get(d, {}).get("faites", {}) for s, _ in steps(d))), key=lambda d: (not dated(d), d))
 
 
@@ -144,7 +127,7 @@ def day_summary(day: str) -> str:
 
 
 def proxies_ready(day: str) -> bool:
-    return dated(day) and (DERUSH / day / "proxies.json").exists()
+    return dated(day) and (DERUSH / day / "proxies.json").exists()  # undated: a partial lot, redone
 
 
 def run_step(day: str, name: str, cmd: list[str] | None) -> int:
@@ -192,7 +175,7 @@ def process_day(state: dict, day: str, now_mode: bool, disk: bool = True) -> boo
             record["faites"][name] = {"fin": datetime.now().isoformat(timespec="minutes"), "duree_s": 0, "deja": True}
             save_state(state)
             continue
-        if not disk and name in DISK_STEPS:
+        if name in DISK_STEPS and not (disk and RAW_ROOT.is_dir()):  # also unplugged in the night
             waiting.append(name)
             continue
         if too_late(now_mode):
@@ -233,11 +216,14 @@ def night(dry: bool, now_mode: bool) -> int:
     if not now_mode and not on_mains():
         logger.info("sur batterie : la nuit attend le secteur")
         return 0
-    disk = RAW_ROOT.exists()
+    disk = RAW_ROOT.is_dir()
     if not disk:
+        text = usine_disque.summary(disk_waiting(state, todo))
         todo = [d for d in todo if proxies_ready(d)]
+        notify("Usine de nuit sans le disque des rushs", f"{usine_disque.disk_text()} ; "
+               + (f"{len(todo)} journée(s) avancent sans lui" if todo else "rien ne peut avancer")
+               + (f" ; attendent le disque : {text}" if text else ""), None, failed=not todo)
         if not todo:
-            notify("Usine de nuit : disque des rushs absent", str(RAW_ROOT), None, failed=True)
             return 1
     awake = subprocess.Popen(["caffeinate", "-i", "-s", "-w", str(os.getpid())])
     try:
@@ -250,10 +236,16 @@ def night(dry: bool, now_mode: bool) -> int:
     return 0
 
 
+def disk_waiting(state: dict, todo: list[str]) -> dict[str, list[str]]:
+    return usine_disque.waiting(state, todo, steps, proxies_ready, DISK_STEPS)
+
+
 def show_state() -> None:
     state = load_state()
-    logger.info(f"installée le {datetime.fromtimestamp(state['depuis']):%d/%m/%Y %H:%M} ; disque des rushs "
-                f"{'présent' if RAW_ROOT.exists() else 'absent'}")
+    logger.info(f"installée le {datetime.fromtimestamp(state['depuis']):%d/%m/%Y %H:%M} ; {usine_disque.disk_text()}")
+    text = usine_disque.summary(disk_waiting(state, pending(state)))
+    if text:
+        logger.info(f"attendent le disque : {text}")
     for day in sorted(set(state["jours"]) | set(pending(state))):
         done = state["jours"].get(day, {}).get("faites", {})
         cells = [f"{s} {'✓' if s in done else '·'}" for s, _ in steps(day)]
@@ -269,7 +261,8 @@ def main() -> int:
     run = sub.add_parser("nuit")
     run.add_argument("--essai", action="store_true", help="dire ce qui serait fait, sans rien lancer")
     run.add_argument("--maintenant", action="store_true", help="lancer tout de suite, à toute heure, même sur batterie")
-    sub.add_parser("installer")
+    for name in ("installer", "rappel", "installer-rappel"):
+        sub.add_parser(name)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.command == "etat":
@@ -281,6 +274,11 @@ def main() -> int:
         state["jours"].setdefault(args.jour, {"faites": {}})
         save_state(state)
         logger.info(f"{args.jour} ajoutée")
+    elif args.command == "rappel":
+        state = load_state()
+        return usine_disque.remind(disk_waiting(state, pending(state)), notify)
+    elif args.command == "installer-rappel":
+        usine_disque.install_reminder(LOG)
     elif args.command == "installer":
         from usine_nuit_agent import install
         install(LOG, NIGHT_HOUR)

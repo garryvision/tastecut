@@ -9,46 +9,61 @@
 <line x1="28" y1="435" x2="28" y2="449" stroke="#D1D9E0" stroke-width="1.2"/>
 <line x1="1165" y1="442" x2="1179" y2="442" stroke="#D1D9E0" stroke-width="1.2"/>
 <line x1="1172" y1="435" x2="1172" y2="449" stroke="#D1D9E0" stroke-width="1.2"/>
-<text x="70.0" y="112.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">01</text>
-<text x="70.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Plug in</text>
-<text x="70.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">a day of footage</text>
-<line x1="198.0" y1="136.0" x2="248.0" y2="136.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
-<rect x="184.3" y="66.0" width="77.4" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="223.0" y="79.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">raw clips</text>
-<text x="260.0" y="112.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">02</text>
-<text x="260.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Edit</text>
-<text x="260.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">the workflow above</text>
-<line x1="388.0" y1="136.0" x2="438.0" y2="136.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
-<rect x="354.5" y="66.0" width="117.0" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="413.0" y="79.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">videos + covers</text>
-<text x="450.0" y="112.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">03</text>
-<text x="450.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Review</text>
-<text x="450.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">one page per day</text>
-<line x1="578.0" y1="136.0" x2="628.0" y2="136.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
-<rect x="547.8" y="66.0" width="110.4" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="603.0" y="79.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">your “publish”</text>
-<text x="640.0" y="112.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">04</text>
-<text x="640.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Publish</text>
-<text x="640.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">trial Reel, official API</text>
-<line x1="768.0" y1="136.0" x2="818.0" y2="136.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
-<rect x="757.6" y="66.0" width="70.8" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
-<text x="793.0" y="79.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">media id</text>
-<text x="830.0" y="112.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#CF222E" text-anchor="start" letter-spacing="1">05</text>
-<text x="830.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Measure</text>
-<text x="830.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">every day, Mac off too</text>
-<line x1="958.0" y1="136.0" x2="1008.0" y2="136.0" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
-<rect x="941.0" y="66.0" width="84.0" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
-<text x="983.0" y="79.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">dated rows</text>
-<text x="1020.0" y="112.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#CF222E" text-anchor="start" letter-spacing="1">06</text>
-<text x="1020.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Learn</text>
-<text x="1020.0" y="164.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">stage, opening, music</text>
-<line x1="640" y1="212" x2="1000" y2="212" stroke="#D1D9E0" stroke-width="1.2" stroke-dasharray="4 4"/>
-<text x="820.0" y="236.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="middle" letter-spacing="0">Mac off: Cloudflare Workers publish on schedule and take the daily reading</text>
-<path d="M 1050 182 L 1050 304 Q 1050 318 1036 318 L 304 318 Q 290 318 290 304 L 290 184" fill="none" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
-<rect x="562.0" y="308.0" width="216.0" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
-<text x="670.0" y="321.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">presets · rules · descriptions</text>
-<text x="670.0" y="350.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="middle" letter-spacing="0">what held real viewers feeds the next edit</text>
-<line x1="70" y1="408" x2="1130" y2="408" stroke="#D1D9E0" stroke-width="1"/>
-<text x="70.0" y="438.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">Steps 4 to 6 are optional: a Meta app and a free Cloudflare account</text>
-<text x="1130.0" y="438.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#CF222E" text-anchor="end" letter-spacing="0">In red: real views feed the next edit</text>
+<circle cx="70" cy="96" r="5" fill="#1F2328"/>
+<circle cx="256" cy="96" r="5" fill="#1F2328"/>
+<circle cx="442" cy="96" r="5" fill="#1F2328"/>
+<circle cx="628" cy="96" r="5" fill="#1F2328"/>
+<circle cx="814" cy="96" r="5" fill="#1F2328"/>
+<circle cx="1000" cy="96" r="5" fill="#1F2328"/>
+<line x1="80.0" y1="96.0" x2="244.0" y2="96.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="124.3" y="86.0" width="77.4" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="163.0" y="99.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">raw clips</text>
+<line x1="266.0" y1="96.0" x2="430.0" y2="96.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="290.5" y="86.0" width="117.0" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="349.0" y="99.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">videos + covers</text>
+<line x1="452.0" y1="96.0" x2="616.0" y2="96.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="479.8" y="86.0" width="110.4" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="535.0" y="99.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">your “publish”</text>
+<line x1="638.0" y1="96.0" x2="802.0" y2="96.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="685.6" y="86.0" width="70.8" height="20" rx="10" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1"/>
+<text x="721.0" y="99.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#59636E" text-anchor="middle" letter-spacing="0">media id</text>
+<line x1="824.0" y1="96.0" x2="988.0" y2="96.0" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
+<rect x="865.0" y="86.0" width="84.0" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
+<text x="907.0" y="99.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">dated rows</text>
+<text x="70.0" y="134.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">01</text>
+<text x="70.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Plug in</text>
+<text x="70.0" y="184.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">a day of footage</text>
+<text x="256.0" y="134.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">02</text>
+<text x="256.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Edit</text>
+<text x="256.0" y="184.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">cut and checked</text>
+<text x="442.0" y="134.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">03</text>
+<text x="442.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Review</text>
+<text x="442.0" y="184.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">one page per day</text>
+<text x="442.0" y="202.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">covers, descriptions</text>
+<text x="442.0" y="220.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">publish_sheet.py</text>
+<text x="628.0" y="134.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#59636E" text-anchor="start" letter-spacing="1">04</text>
+<text x="628.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Publish</text>
+<text x="628.0" y="184.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">trial Reel</text>
+<text x="628.0" y="202.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">official API</text>
+<text x="628.0" y="220.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">ig_publish.py</text>
+<text x="814.0" y="134.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#CF222E" text-anchor="start" letter-spacing="1">05</text>
+<text x="814.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Measure</text>
+<text x="814.0" y="184.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">every day</text>
+<text x="814.0" y="202.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">Mac off too</text>
+<text x="814.0" y="220.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">ig_stats.py</text>
+<text x="1000.0" y="134.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#CF222E" text-anchor="start" letter-spacing="1">06</text>
+<text x="1000.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="650" fill="#1F2328" text-anchor="start" letter-spacing="0">Learn</text>
+<text x="1000.0" y="184.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">stage, opening</text>
+<text x="1000.0" y="202.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">music</text>
+<text x="1000.0" y="220.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">etages.py</text>
+<line x1="628" y1="248" x2="970" y2="248" stroke="#D1D9E0" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="628.0" y="272.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">Mac off: Cloudflare Workers publish</text>
+<text x="628.0" y="290.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">on schedule and take the daily reading</text>
+<path d="M 1010 96 L 1118 96 Q 1130 96 1130 108 L 1130 318 Q 1130 330 1118 330 L 288 330 Q 276 330 276 318 L 276 196" fill="none" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
+<rect x="540.0" y="320.0" width="216.0" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
+<text x="648.0" y="333.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">presets · rules · descriptions</text>
+<text x="648.0" y="360.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="middle" letter-spacing="0">what held real viewers feeds the next edit</text>
+<line x1="70" y1="418" x2="1130" y2="418" stroke="#D1D9E0" stroke-width="1"/>
+<text x="70.0" y="446.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">Steps 4 to 6 are optional: a Meta app and a free Cloudflare account</text>
+<text x="1130.0" y="446.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#CF222E" text-anchor="end" letter-spacing="0">In red: real views feed the next edit</text>
 </svg>

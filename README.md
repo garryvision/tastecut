@@ -11,8 +11,8 @@ If you want, the chain goes further: the versions you approve are published to I
 This is not a demo: the system is used every day to edit short documentary videos (Instagram Reels) from raw footage. Everything that encodes taste is a file you can read and change. [Version française : README.fr.md](README.fr.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/workflow-dark.svg">
-  <img alt="tastecut workflow: six steps cut a video, three more turn your review into rules" src="docs/diagrams/workflow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/overview-dark.svg">
+  <img alt="tastecut at a glance: two inputs, a night factory, the cut, two checks, your review, and two loops that learn, from you and from your viewers" src="docs/diagrams/overview-light.svg">
 </picture>
 
 ## Why it exists
@@ -23,7 +23,7 @@ Turning a day of footage into a 30-second video takes hours, and most of that ti
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/capabilities-dark.svg">
-  <img alt="What tastecut can do, in twelve families" src="docs/diagrams/capabilities-light.svg">
+  <img alt="What tastecut starts from, two inputs, and what it can do, in twelve families" src="docs/diagrams/capabilities-light.svg">
 </picture>
 
 ### Look at a day of footage
@@ -42,6 +42,11 @@ Turning a day of footage into a 30-second video takes hours, and most of that ti
 - **Music detection** (advanced, optional): separates voice from music second by second and transcribes the isolated voice.
 
 ### Start from your vision and from what works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/inputs-dark.svg">
+  <img alt="Two inputs come before any footage: the vision you give, and a watch of your niche whose references are broken down and matched to your own footage; both are read before every brief" src="docs/diagrams/inputs-light.svg">
+</picture>
 - **Your vision**: reference videos or images, and the vibe in a few words or a written description of what you want. Asked once at the start, kept in `profile/VISION.md`, read before every brief.
 - **Reference breakdowns**: a Reel you admire is broken down shot by shot (opening, rhythm, text, sound) with its measures filled in, then a bridge looks in your own footage for what could carry the same structure.
 - **Hook sentences**: the sentences you said while filming that could open a video, found in the transcripts and kept or dropped by you.
@@ -61,6 +66,11 @@ Turning a day of footage into a 30-second video takes hours, and most of that ti
 - **Stability**: measures drift (intended motion) and shake second by second, judges each shot, and stabilises a doubtful one with the smallest crop it can (refused beyond 1.15×).
 
 ### Build the edit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/edit-chain-dark.svg">
+  <img alt="The chain of one video: look, chapters, brief, select, plan, render, with your rules read before every brief and every plan" src="docs/diagrams/edit-chain-light.svg">
+</picture>
 Everything is written in one `plan.json` per video and turned into a HyperFrames composition by a script, so every version is reproducible. It supports:
 - **word-for-word captions** in a sober documentary style, with emphasised phrases held on screen;
 - **L-cuts and J-cuts** (the voice continues over the action, or arrives before the image), **dissolves**, speed changes and ramps;
@@ -85,12 +95,22 @@ The full list of keys: [docs/reference/plan-json.md](docs/reference/plan-json.md
 More: [docs/how-to/work-on-sound.md](docs/how-to/work-on-sound.md).
 
 ### Check before you watch
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/verification-dark.svg">
+  <img alt="Check before you watch: the lint, an approval sheet and a fresh Claude come before the render, and the checker is itself replayed on versions you already judged" src="docs/diagrams/verification-light.svg">
+</picture>
 - **About thirty measurable checks** before any render: a cut inside a word, speech without captions, captions or legends in the zones the Instagram interface hides, captions read too fast, a frozen final shot that lasts too long, a long silence nobody justified, music you did not choose, sped-up gestures, unmeasured stability, missing fonts, and the opening (first frame, first visible change, leading silence). An error blocks the render; a warning asks for a look. [docs/reference/lint-checks.md](docs/reference/lint-checks.md).
 - **An approval sheet**: one page with the opening, a frame just after each cut, each card and the end, before the slow render.
 - **An adversarial check**: a fresh Claude, which did not make the cut, gets the plan, the frames, the lint and your rules, with one job: find the reasons to refuse this version.
 - **A checker that is checked**: the adversarial verifier is replayed on past versions whose verdict you already gave, to measure how often it agrees with you.
 
 ### Review and learn
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/taste-loop-dark.svg">
+  <img alt="The taste loop: your exact words are kept, a remark said twice becomes a rule, a measurable rule becomes a check, and the next cut reads your taste profile before it starts" src="docs/diagrams/taste-loop-light.svg">
+</picture>
 - **Review sessions**: the versions waiting for you open one after the other; you speak or type; each remark is filed with a verdict (valid, correction, redo), and the session time is measured. Voice memos are transcribed locally.
 - **An editing table**: the finished video above tracks of rectangles, like an editing app, to point at a moment.
 - **Feedback families**: every remark ever made, sorted by kind (comprehension, dead time, shot choice, technique, taste…), to see which ones keep coming back.
@@ -117,6 +137,11 @@ More: [docs/how-to/work-on-sound.md](docs/how-to/work-on-sound.md).
 Set up: [docs/how-to/publish-to-instagram.md](docs/how-to/publish-to-instagram.md). The research behind each choice (trial Reels, the recommendation system, openings, A/B tests with few views, music rights, safe zones): [docs/explanation/publishing-research.md](docs/explanation/publishing-research.md).
 
 ### Built to run on a laptop
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/night-factory-dark.svg">
+  <img alt="The night factory: a day plugged in the evening is ready by morning, proxies, words, shot notes, sheets, fact sheet and catalogue done while you sleep" src="docs/diagrams/night-factory-light.svg">
+</picture>
 - **A night factory**: plug in a day of footage in the evening, find it ready in the morning. Each night the new days get their proxies, transcripts, contact sheets, a description of every clip by a video model (about $0.09 per hour of footage), a fact sheet and their place in the footage catalogue, then the reserve of best moments is rebuilt. It runs only on mains power, stops at a set hour, and a step you are waiting for always passes first (`tools/usine_nuit.py`).
 - **One heavy step at a time**: renders, encodes and analyses take a ticket in a queue with lanes and a memory guard, so several editing sessions can run side by side without freezing the Mac. Each step is measured, so you know what your machine can run at once.
 - **Nothing done twice**: proxies, transcripts and model answers are cached, and a render whose inputs did not change is reused.
@@ -144,11 +169,6 @@ You never need to know where things live. Say it; the agent files it.
 How a remark becomes a rule, then a check: [docs/how-to/give-feedback.md](docs/how-to/give-feedback.md).
 
 ## Make it yours
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/taste-profile-dark.svg">
-  <img alt="The engine reads your taste profile before every cut; your words keep it up to date" src="docs/diagrams/taste-profile-light.svg">
-</picture>
 
 The shipped **documentary studio** profile is one taste among many. Everything that encodes it is a text file:
 

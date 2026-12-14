@@ -3,15 +3,15 @@
 Un monteur IA qui apprend ton goût à partir de tes retours. Ce guide t'emmène de l'installation à ta première vidéo montée, en une heure environ. Si tu le veux, la chaîne va jusqu'au bout : les versions que tu valides partent sur Instagram en Reels d'essai, même Mac éteint, et leurs statistiques reviennent chaque jour dire quelles ouvertures, quels formats et quelles musiques ont retenu le public.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/workflow-fr-dark.svg">
-  <img alt="Workflow de tastecut : six étapes montent une vidéo, trois autres transforment ta revue en règles" src="docs/diagrams/workflow-fr-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/overview-fr-dark.svg">
+  <img alt="tastecut d'un coup d'œil : deux entrées, une usine de nuit, le montage, deux contrôles, ta revue, et deux boucles qui apprennent, de toi et de ton public" src="docs/diagrams/overview-fr-light.svg">
 </picture>
 
 ## Ce que le système sait faire
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/capabilities-fr-dark.svg">
-  <img alt="Ce que tastecut sait faire, en douze familles" src="docs/diagrams/capabilities-fr-light.svg">
+  <img alt="Ce dont tastecut part, deux entrées, et ce qu'il sait faire, en douze familles" src="docs/diagrams/capabilities-fr-light.svg">
 </picture>
 
 - **Regarder une journée de rushes sans les abîmer** : planches du jour, proxys légers pour ne jamais faire lire la 4K à l'agent (chaque note renvoie à la seconde exacte du fichier 4K), courbe de mouvement de chaque rush pour trouver l'action sans ouvrir une image, repérage des plans d'illustration, et recherche dans tes rushes avec des mots (« le moment où je soulève la toile »), en local.
@@ -32,6 +32,36 @@ Un monteur IA qui apprend ton goût à partir de tes retours. Ce guide t'emmène
   <img alt="Du disque dur à Instagram, et retour : les vidéos validées sont publiées, mesurées, et leurs chiffres nourrissent le montage suivant" src="docs/diagrams/publish-fr-light.svg">
 </picture>
 
+## Le système en détail
+
+Deux entrées passent avant les rushes : ta vision, et la veille de ta niche.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/inputs-fr-dark.svg">
+  <img alt="Deux entrées passent avant les rushes : la vision que tu donnes, et une veille de ta niche dont les références sont démontées puis reliées à tes rushes ; les deux sont lues avant chaque brief" src="docs/diagrams/inputs-fr-light.svg">
+</picture>
+
+La nuit, l'usine prépare la journée que tu as branchée le soir.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/night-factory-fr-dark.svg">
+  <img alt="L'usine de nuit : une journée branchée le soir est prête au réveil, proxys, mots, notes de plans, planches, fiche de faits et catalogue faits pendant ton sommeil" src="docs/diagrams/night-factory-fr-light.svg">
+</picture>
+
+Puis chaque vidéo suit la même chaîne, avec tes règles lues avant chaque brief et chaque plan.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/edit-chain-fr-dark.svg">
+  <img alt="La chaîne d'une vidéo : regarder, chapitres, brief, sélection, plan, rendu, avec tes règles lues avant chaque brief et chaque plan" src="docs/diagrams/edit-chain-fr-light.svg">
+</picture>
+
+Avant que tu regardes, trois contrôles ; le vérificateur est lui-même rejoué sur tes anciens verdicts.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/verification-fr-dark.svg">
+  <img alt="Vérifier avant de regarder : le lint, une planche de validation et un Claude neuf passent avant le rendu, et le vérificateur est lui-même rejoué sur des versions que tu as déjà jugées" src="docs/diagrams/verification-fr-light.svg">
+</picture>
+
 ## Tu peux donner ton avis sur tout
 
 Dis-le avec tes mots, l'agent le range au bon endroit : un plan qui saute, un temps mort, un son trop fort ou une voix noyée, un mot mal transcrit, une toile coupée, une musique que tu n'aimes pas, un accéléré qui te fait ressembler à Charlie Chaplin, une description que tu réécris avant de la publier. Une remarque qui revient devient une règle, une règle mesurable devient un contrôle automatique. Détail : [docs/how-to/give-feedback.md](docs/how-to/give-feedback.md).
@@ -39,8 +69,8 @@ Dis-le avec tes mots, l'agent le range au bon endroit : un plan qui saute, un te
 ## Tu peux tout adapter
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/taste-profile-fr-dark.svg">
-  <img alt="Le moteur lit ton profil de goût avant chaque montage ; tes mots le tiennent à jour" src="docs/diagrams/taste-profile-fr-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/taste-loop-fr-dark.svg">
+  <img alt="La boucle du goût : tes mots exacts sont gardés, une remarque dite deux fois devient une règle, une règle mesurable devient un contrôle, et le montage suivant lit ton profil de goût avant de commencer" src="docs/diagrams/taste-loop-fr-light.svg">
 </picture>
 
 Ta vision (`profile/VISION.md`), tes règles (`profile/RULES.md`), tes types de vidéos (`tools/templates/presets.json`), ton look et tes LUT, tes niveaux sonores, ton vocabulaire, le style des sous-titres, les contrôles automatiques et ce que cherche le vérificateur. Pas besoin de toucher aux fichiers : dis à l'agent ce que tu veux, il les adapte avec toi. Guides : [docs/README.md](docs/README.md).

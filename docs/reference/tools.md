@@ -92,6 +92,7 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/timeline_review.py` | Editing table for the creator: the finished video above tracks of rectangles, like a video editor. |
 | `tools/transcribe_proxies.py` | Word timestamps of whole rushes from the audio of their light proxies, one rush at a time. |
 | `tools/transcribe_selects.py` | Transcribe selected HyperFrames clips locally with whisper.cpp and VAD. |
+| `tools/usine_disque.py` | Rush disk of the night factory (14 December 2026, the creator: « faut qu'elle détecte quand il n'y a pas le disque dur »). |
 | `tools/usine_nuit.py` | The night factory (chantier D1, 13 December 2026): a new filming day is ready for orchestration in the morning. |
 | `tools/usine_nuit_agent.py` | launchd agent of the night factory (usine_nuit.py installer): runs `usine_nuit.py nuit` each night at NIGHT_HOUR h 15. |
 | `tools/veille_reels.py` | Veille Reels : repère les Reels qui sortent du lot chez les comptes suivis, par l'API officielle (Business Discovery). |
