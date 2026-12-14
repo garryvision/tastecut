@@ -117,6 +117,7 @@ More: [docs/how-to/work-on-sound.md](docs/how-to/work-on-sound.md).
 Set up: [docs/how-to/publish-to-instagram.md](docs/how-to/publish-to-instagram.md). The research behind each choice (trial Reels, the recommendation system, openings, A/B tests with few views, music rights, safe zones): [docs/explanation/publishing-research.md](docs/explanation/publishing-research.md).
 
 ### Built to run on a laptop
+- **A night factory**: plug in a day of footage in the evening, find it ready in the morning. Each night the new days get their proxies, transcripts, contact sheets, a description of every clip by a video model (about $0.09 per hour of footage), a fact sheet and their place in the footage catalogue, then the reserve of best moments is rebuilt. It runs only on mains power, stops at a set hour, and a step you are waiting for always passes first (`tools/usine_nuit.py`).
 - **One heavy step at a time**: renders, encodes and analyses take a ticket in a queue with lanes and a memory guard, so several editing sessions can run side by side without freezing the Mac. Each step is measured, so you know what your machine can run at once.
 - **Nothing done twice**: proxies, transcripts and model answers are cached, and a render whose inputs did not change is reused.
 - **Checks before renders**: every check that needs no render runs first, the render refuses an unchecked project, and when only the sound changed only the sound is redone (about 20 seconds instead of a full render).
