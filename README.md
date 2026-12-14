@@ -1,5 +1,10 @@
 # tastecut
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/hero-dark.svg">
+  <img alt="tastecut, an AI video editor that learns your taste: a day of footage becomes a captioned vertical video, and your remark becomes a rule, then a check" src="docs/diagrams/hero-light.svg">
+</picture>
+
 **An AI video editor that learns your taste from your feedback.**
 
 Open-source AI video editing agent for short-form video (Instagram Reels, YouTube Shorts, TikTok): it turns raw footage into edited vertical videos with word-for-word captions, smart 9:16 reframing from 4K, a proxy workflow, LUT colour grading, broadcast loudness, and optional auto-posting to Instagram through the official Graph API with daily Reels analytics, built for Claude Code, Codex or any coding agent that reads `AGENTS.md`, with HyperFrames, whisper.cpp and ffmpeg.

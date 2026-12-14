@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="tastecut, un monteur IA qui apprend ton goût : une journée de rushes devient une vidéo verticale sous-titrée, et ta remarque devient une règle, puis un contrôle"><title>tastecut, un monteur IA qui apprend ton goût : une journée de rushes devient une vidéo verticale sous-titrée, et ta remarque devient une règle, puis un contrôle</title>
+<defs><linearGradient id="g0" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#E6EAEF"/><stop offset="1" stop-color="#D0D7DE"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#EFE7DC"/><stop offset="1" stop-color="#DDD3C5"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#DFE9EC"/><stop offset="1" stop-color="#C9D7DC"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ECE9E6"/><stop offset="1" stop-color="#DAD5D0"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4A4239"/><stop offset="1" stop-color="#15171B"/></linearGradient><radialGradient id="resin"><stop offset="0" stop-color="#3FB8C4" stop-opacity="0.75"/><stop offset="1" stop-color="#3FB8C4" stop-opacity="0"/></radialGradient></defs>
+<defs><marker id="tip-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#59636E" stroke-width="1.6"/></marker><marker id="tip-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#CF222E" stroke-width="1.6"/></marker></defs>
+<rect width="1200" height="520" fill="#FFFFFF"/>
+<line x1="21" y1="28" x2="35" y2="28" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="28" y1="21" x2="28" y2="35" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1165" y1="28" x2="1179" y2="28" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1172" y1="21" x2="1172" y2="35" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="21" y1="492" x2="35" y2="492" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="28" y1="485" x2="28" y2="499" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1165" y1="492" x2="1179" y2="492" stroke="#D1D9E0" stroke-width="1.2"/>
+<line x1="1172" y1="485" x2="1172" y2="499" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="66.0" y="236.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#1F2328" text-anchor="start" letter-spacing="-2.5">tastecut</text>
+<text x="70.0" y="284.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#1F2328" text-anchor="start" letter-spacing="0">Un monteur IA qui apprend ton goût.</text>
+<text x="70.0" y="328.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">Filme une journée. Dis ce qui ne va pas, avec tes mots.</text>
+<text x="70.0" y="350.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">Le montage suivant part plus près de ce que tu aurais fait.</text>
+<rect x="612" y="150" width="80" height="50" rx="4" fill="url(#g0)"/>
+<text x="618.0" y="193.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0041</text>
+<rect x="701" y="150" width="80" height="50" rx="4" fill="url(#g3)"/>
+<text x="707.0" y="193.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0042</text>
+<rect x="790" y="150" width="80" height="50" rx="4" fill="url(#g2)" stroke="#1F2328" stroke-width="1.6"/>
+<text x="796.0" y="193.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0043</text>
+<rect x="612" y="209" width="80" height="50" rx="4" fill="url(#g1)"/>
+<text x="618.0" y="252.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0044</text>
+<rect x="701" y="209" width="80" height="50" rx="4" fill="url(#g0)" stroke="#1F2328" stroke-width="1.6"/>
+<text x="707.0" y="252.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0045</text>
+<rect x="790" y="209" width="80" height="50" rx="4" fill="url(#g3)"/>
+<text x="796.0" y="252.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0046</text>
+<rect x="612" y="268" width="80" height="50" rx="4" fill="url(#g2)"/>
+<text x="618.0" y="311.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0047</text>
+<rect x="701" y="268" width="80" height="50" rx="4" fill="url(#g1)" stroke="#1F2328" stroke-width="1.6"/>
+<text x="707.0" y="311.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0048</text>
+<rect x="790" y="268" width="80" height="50" rx="4" fill="url(#g0)"/>
+<text x="796.0" y="311.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="500" fill="#59636E" text-anchor="start" letter-spacing="0">C0049</text>
+<text x="612.0" y="344.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#59636E" text-anchor="start" letter-spacing="0">une journée de rushes → trois plans gardés</text>
+<line x1="880.0" y1="234.0" x2="954.0" y2="234.0" stroke="#59636E" stroke-width="1.4" marker-end="url(#tip-muted)"/>
+<rect x="966" y="100" width="164" height="292" rx="26" fill="#FFFFFF" stroke="#59636E" stroke-width="1.5"/>
+<rect x="973" y="107" width="150" height="278" rx="20" fill="url(#g4)"/>
+<ellipse cx="1056.0" cy="228.48" rx="66" ry="54" fill="url(#resin)"/>
+<line x1="986" y1="370" x2="1110" y2="370" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+<line x1="986" y1="370" x2="1038.1" y2="370" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+<rect x="989.5" y="120.0" width="117.0" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
+<text x="1048.0" y="133.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">v02 · publiable</text>
+<text x="1048.0" y="318.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">le moment où</text>
+<text x="1048.0" y="342.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0">la résine vire</text>
+<text x="612.0" y="474.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#1F2328" text-anchor="start" letter-spacing="0">« Ouvre sur le geste. »</text>
+<line x1="810.0" y1="468.0" x2="838.0" y2="468.0" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
+<rect x="842.2" y="458.0" width="123.6" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
+<text x="904.0" y="471.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">profile/RULES.md</text>
+<line x1="970.0" y1="468.0" x2="998.0" y2="468.0" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
+<rect x="1005.4" y="458.0" width="97.2" height="20" rx="10" fill="#FFFFFF" stroke="#CF222E" stroke-width="1"/>
+<text x="1054.0" y="471.6" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#CF222E" text-anchor="middle" letter-spacing="0">edit_lint.py</text>
+<path d="M 1054 456 L 1054 402" fill="none" stroke="#CF222E" stroke-width="1.4" marker-end="url(#tip-accent)"/>
+</svg>

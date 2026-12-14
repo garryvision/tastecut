@@ -1,5 +1,10 @@
 # tastecut : guide de démarrage
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/hero-fr-dark.svg">
+  <img alt="tastecut, un monteur IA qui apprend ton goût : une journée de rushes devient une vidéo verticale sous-titrée, et ta remarque devient une règle, puis un contrôle" src="docs/diagrams/hero-fr-light.svg">
+</picture>
+
 Un monteur IA qui apprend ton goût à partir de tes retours. Ce guide t'emmène de l'installation à ta première vidéo montée, en une heure environ. Si tu le veux, la chaîne va jusqu'au bout : les versions que tu valides partent sur Instagram en Reels d'essai, même Mac éteint, et leurs statistiques reviennent chaque jour dire quelles ouvertures, quels formats et quelles musiques ont retenu le public.
 
 <picture>
