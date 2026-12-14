@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "review" / "veille-reels.csv"
 COLUMNS = ["releve", "compte", "media_id", "publie_le", "lien", "metrique", "valeur", "mediane", "score",
            "likes", "commentaires", "legende"]
-MEDIA_FIELDS = "id,media_product_type,timestamp,permalink,view_count,like_count,comments_count,caption"
+MEDIA_FIELDS = "id,media_type,media_product_type,timestamp,permalink,view_count,like_count,comments_count,caption"
 PAGE_SIZE = 50
 MAX_PAGES = 3
 TARGET_REELS = 30
@@ -75,6 +75,11 @@ def discovery_page(username: str, token: str, after: str | None) -> dict:
     return data["business_discovery"]
 
 
+def is_reel(media: dict) -> bool:
+    """A Reel, or a video typed FEED: some accounts' Reels come back as FEED (@creatoearn, 14 December 2026)."""
+    return media.get("media_product_type") == "REELS" or media.get("media_type") == "VIDEO"
+
+
 def fetch_account(username: str, token: str) -> tuple[dict, list[dict]]:
     """Profil et Reels d'un compte, en remontant jusqu'à 30 Reels ou trois pages."""
     reels: list[dict] = []
@@ -82,9 +87,9 @@ def fetch_account(username: str, token: str) -> tuple[dict, list[dict]]:
     for _ in range(MAX_PAGES):
         profile = discovery_page(username, token, after)
         media = profile.get("media", {})
-        reels += [m for m in media.get("data", []) if m.get("media_product_type") == "REELS"]
+        reels += [m for m in media.get("data", []) if is_reel(m)]
         after = media.get("paging", {}).get("cursors", {}).get("after")
-        if len(reels) >= TARGET_REELS or not after or "next" not in media.get("paging", {}):
+        if len(reels) >= TARGET_REELS or not after or not media.get("data"):  # Meta gives `after`, never `next`
             break
     return profile, reels
 

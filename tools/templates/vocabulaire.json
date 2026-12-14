@@ -1,0 +1,63 @@
+{
+ "_doc": "Vocabulaire contrôlé du catalogue des rushs (tools/catalogue.py), 13 décembre 2026. Un concept = un identifiant, une facette, un libellé, des synonymes (formes que l'on trouve dans les descriptions et dans les requêtes) et un concept plus large. Tiré des mots fréquents des journaux Qwen des 27 avril et 27 octobre et des codes d'etages.py, jamais des notes des montages validés (elles servent à la mesure). Un synonyme est cherché comme début de mot, sans accents ni majuscules.",
+ "facettes": {
+  "categorie": "grande famille de plan (banque de plans, phase 3 de la roadmap)",
+  "geste": "ce que font les mains",
+  "matiere": "ce qui est travaillé ou montré",
+  "cadre": "comment c'est filmé",
+  "lieu": "où, et la lumière",
+  "parole": "ce qui est dit",
+  "etat": "utilisable ou non"
+ },
+ "concepts": {
+  "oeuvre-finie": {"facette": "categorie", "libelle": "œuvre finie", "synonymes": ["oeuvre finie", "oeuvre terminee", "resultat final", "piece finie", "tableau fini", "accroche", "expose", "revelation", "devoile"]},
+  "ambiance": {"facette": "categorie", "libelle": "plan d'ambiance", "synonymes": ["ambiance", "couchant", "coucher de soleil", "lumiere du soir", "contre-jour", "vue de la fenetre", "plan d'ambiance", "contemplatif", "atmosphere"]},
+  "vlog": {"facette": "categorie", "libelle": "moment de vie", "synonymes": ["vlog", "quotidien", "telephone", "mange", "boit", "cafe", "arrive", "part de l'atelier", "porte"]},
+  "ecran": {"facette": "categorie", "libelle": "écran filmé", "synonymes": ["ecran", "ordinateur", "telephone en main", "photoshop", "logiciel"]},
+
+  "retirer-scotch": {"facette": "geste", "libelle": "retirer le scotch", "plus_large": "scotch", "synonymes": ["retire le scotch", "decolle", "arrache", "enleve le scotch", "retire la bande", "retire le ruban", "demasque", "tire le scotch", "scotch qui part"]},
+  "poser-scotch": {"facette": "geste", "libelle": "poser le scotch", "plus_large": "scotch", "synonymes": ["pose le scotch", "masque", "masquage", "colle la bande", "scotche", "delimite"]},
+  "pulveriser": {"facette": "geste", "libelle": "pulvériser à l'aérographe", "synonymes": ["aerographe", "pulverise", "pistolet", "bombe", "spray", "vaporise", "souffle la peinture", "airbrush"]},
+  "peindre": {"facette": "geste", "libelle": "peindre au pinceau ou au rouleau", "synonymes": ["pinceau", "peint", "rouleau", "couche de peinture", "applique", "etale"]},
+  "dessiner": {"facette": "geste", "libelle": "dessiner, écrire", "synonymes": ["dessin", "dessine", "croquis", "crayon", "stylo", "carnet", "trace", "traits", "ecrit", "note"]},
+  "decouper": {"facette": "geste", "libelle": "découper", "synonymes": ["cutter", "decoupe", "coupe", "ciseaux", "lame", "scie"]},
+  "poncer": {"facette": "geste", "libelle": "poncer, gratter", "synonymes": ["ponce", "poncage", "papier de verre", "gratte", "lisse"]},
+  "melanger": {"facette": "geste", "libelle": "préparer, mélanger, verser", "synonymes": ["melange", "verse", "seau", "pot", "dilue", "prepare la peinture", "remue", "coule"]},
+  "nettoyer": {"facette": "geste", "libelle": "nettoyer", "synonymes": ["nettoie", "lave", "essuie", "rince", "chiffon"]},
+  "ranger": {"facette": "geste", "libelle": "ranger, installer", "synonymes": ["range", "rangement", "etagere", "installe", "deplace", "transporte", "porte la plaque", "carton"]},
+  "accrocher": {"facette": "geste", "libelle": "accrocher, poser sur le chevalet", "synonymes": ["accroche", "chevalet", "pose contre le mur", "fixe au mur", "suspend", "redresse le panneau"]},
+  "reculer-regarder": {"facette": "geste", "libelle": "reculer pour regarder", "synonymes": ["recule", "contemple", "observe", "regarde son travail", "evalue", "prend du recul", "examine"]},
+  "retourner-reveler": {"facette": "geste", "libelle": "retourner, révéler", "plus_large": "oeuvre-finie", "synonymes": ["retourne", "revele", "devoile", "decouvre", "montre a la camera", "presente"]},
+  "serigraphier": {"facette": "geste", "libelle": "imprimer un textile", "plus_large": "textile", "synonymes": ["serigraph", "raclette", "presse", "flocage", "imprime", "transfert", "custom"]},
+
+  "scotch": {"facette": "matiere", "libelle": "scotch, ruban de masquage", "synonymes": ["scotch", "ruban", "adhesif", "bande de masquage", "bandes"]},
+  "degrade": {"facette": "matiere", "libelle": "dégradé", "synonymes": ["degrade", "fondu", "gradient", "transition de couleur", "bord net"]},
+  "plaque": {"facette": "matiere", "libelle": "plaque, panneau", "synonymes": ["plaque", "panneau", "aluminium", "dibond", "support rigide", "planche"]},
+  "toile": {"facette": "matiere", "libelle": "toile", "synonymes": ["toile", "chassis", "canvas"]},
+  "peinture": {"facette": "matiere", "libelle": "peinture, couleur", "synonymes": ["peinture", "couleur", "noir", "blanc", "bleu", "rouge", "jaune", "acrylique", "encre", "teinte"]},
+  "papier": {"facette": "matiere", "libelle": "papier, carton", "synonymes": ["papier", "feuille", "carton", "affiche"]},
+  "mycelium": {"facette": "matiere", "libelle": "mycélium", "synonymes": ["mycelium", "champignon", "inocul", "spores", "sac de culture"]},
+  "textile": {"facette": "matiere", "libelle": "textile, vêtement", "synonymes": ["t-shirt", "tee-shirt", "tshirt", "hoodie", "sweat", "casquette", "vetement", "textile", "tissu"]},
+  "outil": {"facette": "matiere", "libelle": "outils", "synonymes": ["outil", "materiel", "compresseur", "regle", "spatule"]},
+
+  "gros-plan": {"facette": "cadre", "libelle": "gros plan", "synonymes": ["gros plan", "macro", "detail", "de pres", "tres pres", "serre", "texture"]},
+  "plan-large": {"facette": "cadre", "libelle": "plan large", "synonymes": ["plan large", "plan d'ensemble", "toute la piece", "vue d'ensemble", "large"]},
+  "face-camera": {"facette": "cadre", "libelle": "face caméra", "synonymes": ["face camera", "regarde la camera", "regarde l'objectif", "s'adresse a la camera", "parle a la camera", "visage"]},
+  "vue-dessus": {"facette": "cadre", "libelle": "vue de dessus", "synonymes": ["vue de dessus", "plongee", "au-dessus", "a plat sur la table", "depuis le haut"]},
+  "mains": {"facette": "cadre", "libelle": "mains au travail", "synonymes": ["mains", "main", "doigts", "doigt"]},
+  "plan-fixe": {"facette": "cadre", "libelle": "plan fixe", "synonymes": ["plan fixe", "fixe", "statique", "trepied", "camera posee"]},
+
+  "atelier": {"facette": "lieu", "libelle": "atelier", "synonymes": ["atelier", "piece", "mur", "sol"]},
+  "table": {"facette": "lieu", "libelle": "table de travail", "synonymes": ["table", "plan de travail", "bureau", "etabli"]},
+  "fenetre": {"facette": "lieu", "libelle": "fenêtre, lumière naturelle", "plus_large": "ambiance", "synonymes": ["fenetre", "lumiere naturelle", "soleil", "rayon", "lumiere"]},
+  "exterieur": {"facette": "lieu", "libelle": "dehors", "synonymes": ["dehors", "rue", "exterieur", "voiture", "trottoir"]},
+
+  "phrase-forte": {"facette": "parole", "libelle": "phrase forte", "synonymes": ["phrase forte", "replique", "punchline", "affirme", "declare", "formule"]},
+  "explication": {"facette": "parole", "libelle": "explique sa technique", "synonymes": ["explique", "raconte", "detaille", "decrit", "technique", "processus"]},
+  "reaction": {"facette": "parole", "libelle": "réaction spontanée", "synonymes": ["reaction", "spontane", "s'exclame", "rit", "sourire", "satisfait", "content", "jure", "surpris"]},
+  "question-ouverte": {"facette": "parole", "libelle": "question, boucle ouverte", "synonymes": ["question", "demande", "se demande", "pourquoi", "comment"]},
+
+  "temps-mort": {"facette": "etat", "libelle": "temps mort", "synonymes": ["temps mort", "rien ne se passe", "attente", "vide", "hors champ", "sort du champ", "inutile"]},
+  "flou": {"facette": "etat", "libelle": "flou ou bougé", "synonymes": ["flou", "bouge", "tremble", "sombre", "surexpose"]}
+ }
+}

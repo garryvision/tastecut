@@ -17,6 +17,10 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/broll_detect.py` | Repère les b-rolls d'une journée : plans tournés pour l'habillage, sans parole. |
 | `tools/build_edit.py` | Build a HyperFrames composition (index.html) from a plan.json, instead of writing the HTML by hand. |
 | `tools/caption_groups.py` | Build caption groups from word timestamps, as HyperFrames caption divs. |
+| `tools/carte_rushs.py` | Carte des rushs du disque : ce que contient chaque journée de 01_RAW, ce qui en a déjà été tiré. |
+| `tools/catalogue.py` | Catalogue of the rushes: every moment in text, labelled with a controlled vocabulary and linked (13 December 2026). |
+| `tools/collection_inspiration.py` | The creator's Instagram collection « Inspiration vidéo » as references for the fiches (chantier F, 14 December 2026). |
+| `tools/couverture.py` | What is already made: every montage of the system and every published Reel, to compare a pépite with (14 Dec. 2026). |
 | `tools/covers.py` | Reel covers from a spec: four covers per Reel, one second each, exported as 1080 × 1920 PNGs. |
 | `tools/crop_propose.py` | Propose the fixed 9:16 crop of each shot of a landscape plan.json, from where the picture moves and holds detail. |
 | `tools/crop_review.py` | Show what a vertical 9:16 crop keeps from a horizontal shot, before cutting anything. |
@@ -29,19 +33,22 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/edit_lint.py` | Check a plan.json against the creator's measurable editing rules, before any render. |
 | `tools/etages.py` | Judge each published Reel on the indicator of its funnel stage, and compare openings, formats or music on real views. |
 | `tools/faits.py` | Facts of a filming day, and the checks they allow (chantier B1-B2, 13 December 2026). |
+| `tools/fiche_reference.py` | Fiche de démontage d'un Reel de référence, mesures déjà remplies (chantier F, étapes 1 et 2, 14 December 2026). |
 | `tools/file_attente.py` | Queue of the heavy steps, seen and fed from an editing session (13 December 2026, the creator: « un système de files d'attente … pour les prochaines fois où je vais monter avec toi »). The queue itself is tools/heavy.py (three lanes, order of arrival, memory guard, measures); this script is how a session uses it. |
 | `tools/habillage.py` | Film dressing used by build_edit.py, after the creator's « frames of the day » (June 2026). |
 | `tools/heavy.py` | Machine lock for the heavy steps: one step at a time per lane, first come first served, at low priority, measured. |
 | `tools/heavy_capacite.py` | How many montages at once on this Mac (M4, 16 GB), read from the measures of review/heavy-journal.jsonl. |
 | `tools/heavy_journal.py` | Measures of each heavy step of tools/heavy.py, to know with numbers what the Mac (M4, 16 GB) can run at once. |
-| `tools/heavy_notify.py` | End-of-step notifications of tools/heavy.py (13 December 2026, the creator: an icon to glance at, a notification to know). |
+| `tools/heavy_notify.py` | Notifications of the heavy steps of tools/heavy.py (13 December 2026, the creator: an icon to glance at, a notification to know; reworked the same day: with eight montages in parallel, one notification per step was 25 in 90 minutes). |
 | `tools/heavy_queue.py` | Queues of tools/heavy.py: one lane per kind of work, first come first served, a memory guard between lanes. |
 | `tools/ig_account.py` | Relève ce que l'API donne sur le compte : abonnés, totaux sur 30 jours, public, photos et carrousels. |
+| `tools/ig_audio.py` | Sons de la bibliothèque Instagram : les sons tendance de la semaine, et les champs pour publier avec un son. |
 | `tools/ig_check.py` | Vérifie en lecture seule le jeton Meta : autorisations, Pages et compte Instagram. |
 | `tools/ig_cloud.py` | Importe dans l'historique les relevés faits par le Worker Cloudflare quand le Mac était éteint. |
 | `tools/ig_hebdo.py` | Bilan Instagram de la semaine, écrit dans reports/ à partir des relevés de review/. |
 | `tools/ig_hebdo_data.py` | Chiffres d'une semaine Instagram, calculés sur les relevés déjà présents dans review/. |
-| `tools/ig_planif.py` | Planifie des Reels d'essai, publiés à la date prévue par le Worker ig-planif, même Mac éteint. |
+| `tools/ig_planif.py` | Planifie des Reels d'essai, publiés à la date prévue par le Worker ig-planif, même Mac éteint. Seulement après le « publie » du créateur sur la version exacte et la date. Son de la bibliothèque et collaborateurs : options de ig_audio.py. |
+| `tools/ig_planif_montages.py` | Relie chaque Reel d'essai programmé à son dossier de montage (étape 10 B du dashboard, 14 décembre 2026). |
 | `tools/ig_probe.py` | Explore en lecture seule ce que l'API expose sur les Reels, pour distinguer un Reel d'essai d'un post normal. |
 | `tools/ig_publish.py` | Publie un Reel par l'API officielle, en deux temps, sans jamais afficher le jeton. |
 | `tools/ig_r2.py` | Stockage temporaire des vidéos sur Cloudflare R2 pour que Meta les récupère par video_url. |
@@ -50,6 +57,7 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/ig_stats.py` | Relève les statistiques de tous les Reels par l'API officielle et met à jour reports/instagram-statistics.md. |
 | `tools/ig_status.py` | Lit en lecture seule le quota de publication, les derniers médias et les statistiques d'un Reel. |
 | `tools/import_selects.py` | Render reviewed source intervals into editable HyperFrames project assets. |
+| `tools/journee_usages.py` | What has already been taken from a filming day: montages and briefs of the system, archives the creator published themselves. |
 | `tools/lexicon.py` | The creator's transcription lexicon (lexique.json): a hint for Whisper, then corrections applied to every transcript. |
 | `tools/loudness_report.py` | Sound report of a render: loudness, dynamics, level of the background in the pauses, micro-silences. |
 | `tools/motion_curve.py` | Courbe de mouvement par seconde d'un rush vidéo, sans regarder d'image. |
@@ -57,12 +65,15 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/mouvement.py` | Very slow zooms and pull-backs inside a shot, used by build_edit.py (the creator, 12 November 2026: « des zooms très lents, des dézooms très lents » to give life to the clips, as in YouTube edits and some Reels). |
 | `tools/music_detect.py` | Find the music in a rush, second by second, and isolate the creator's voice where music plays. |
 | `tools/opening_check.py` | Measure the opening of a montage from its plan.json, before any render: the first second and a half decides the skip. |
+| `tools/phrases_accroche.py` | Phrases-accroches: the sentences the creator said while filming that could open a Reel (14 December 2026). |
+| `tools/pont_structure.py` | Pont structure → rushs: what, in the creator's own rushes, could remake the structure of a reference fiche (14 Dec. 2026). |
 | `tools/presets.py` | Editing presets: which video to make from what was filmed, and what each preset has given so far. |
 | `tools/proxy_sheets.py` | Contact sheets of a rush from its light proxies, never from the 4K file. |
 | `tools/publish_sheet.py` | Publishing block in each Reel note (reels/), so the creator can match video, cover and description. |
 | `tools/reel_stats.py` | Dated statistics of the published Reels, to compare them and look for reasons. |
 | `tools/registre.py` | Montage registry compiled from the REVIEW.md files: the learning edge of the editing loop. |
 | `tools/render_cache.py` | Never render the same thing twice (chantier A4, 13 December 2026): a fingerprint of everything a render reads. |
+| `tools/reserve_vues.py` | Réserve à vues : the best moments of every derushed day, ready for a « découverte » preset (14 December 2026). |
 | `tools/retours.py` | The creator's feedback as data (chantier B3, 13 December 2026): is the system learning? |
 | `tools/review_queue.py` | Review page for one shooting day: every Reel of the day on one page, for the creator. |
 | `tools/revue.py` | The creator's review, shorter and measured (chantier C, 13 December 2026). |
@@ -76,6 +87,7 @@ Some tools print their messages in French: the system was first built in French.
 | `tools/son_prepare.py` | Prepare the sound of a montage: each voice and ambience as a WAV at a measured loudness, before mixing. |
 | `tools/speech_flubs.py` | Liste les ratés de parole d'un rush, à relire avant de choisir les phrases d'un montage. |
 | `tools/stability.py` | Is a handheld passage stable? Measure, judge each shot of a plan, stabilise a doubtful select. |
+| `tools/sujets.py` | Sujet of a Reel (step 10 B of a dashboard, the creator's choice of 14 December 2026). |
 | `tools/timelapse_select.py` | Accelerated select from a raw rush: one light file instead of importing minutes of 4K, no sound. |
 | `tools/timeline_review.py` | Editing table for the creator: the finished video above tracks of rectangles, like a video editor. |
 | `tools/transcribe_proxies.py` | Word timestamps of whole rushes from the audio of their light proxies, one rush at a time. |

@@ -26,6 +26,7 @@
 ## Matière
 - À regarder : À REMPLIR (session, dossiers, numéros de rushs, moments de transcription)
 - À exclure : À REMPLIR (rushs réservés, autres montages de la session)
+- Déjà tiré de ces journées : À REMPLIR (`python3 -I tools/carte_rushs.py jour --jour <AAAA-MM-JJ>` pour chaque journée : montages et briefs du système, archives publiées par le créateur ; un angle qui refait l'un d'eux change avant le montage)
 
 ## Forme
 - Durée visée : À REMPLIR

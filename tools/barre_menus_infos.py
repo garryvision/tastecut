@@ -4,7 +4,7 @@ add the useful information). Used by tools/barre_menus.py (the menu) and tools/h
 Only the standard library here: no import of the heavy_* modules, so both users can import it without a cycle.
 - names: a step shown by its montage (folder under edits/) instead of the label chosen by the tab that sent it;
 - to_review: montages whose REVIEW.md says « en cours » and whose latest final video is recent (waiting for the creator);
-- failures: the last step of each (montage, kind) when it failed, until the same step succeeds again;
+- (failures to fix: tools/barre_echecs.py);
 - health: free disk space and age of the last Time Machine backup (read from its settings, the disk may be away);
 - estimate: duration of a step from the last same step of the same montage (a render's length depends on the video);
 - group_review: variants of one montage (same day, same name prefix) shown as one line with a sub-menu;
@@ -27,7 +27,6 @@ DATE_PREFIX = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 VERSION_IN_NAME = re.compile(r"v\d{2,}")
 SECONDS_PER_DAY = 24 * 3600
 REVIEW_MAX_AGE_S = 7 * SECONDS_PER_DAY      # an older « en cours » is a forgotten montage, not a waiting one
-FAILURE_MAX_AGE_S = SECONDS_PER_DAY         # an unresolved failure older than this is let go
 DISK_LOW_GB = 50
 BACKUP_MAX_AGE_S = 7 * SECONDS_PER_DAY
 CHECK_TIME_MACHINE = True                   # False for someone who backs up another way
@@ -89,15 +88,6 @@ def to_review(now: float | None = None, edits: Path = EDITS) -> list[dict]:
         found.append({"nom": montage_name(str(folder)) or folder.name, "dossier": str(folder),
                       "version": version.group(0) if version else "", "ts": video.stat().st_mtime})
     return sorted(found, key=lambda item: item["ts"], reverse=True)
-
-
-def failures(entries: list[dict], now: float | None = None) -> list[dict]:
-    """Failed steps not yet fixed: the last line of each (folder or label, kind) failed, within FAILURE_MAX_AGE_S."""
-    now, last = now or time.time(), {}
-    for entry in sorted(entries, key=entry_end):
-        last[(entry.get("cwd") or entry.get("label"), entry.get("type"))] = entry
-    return [e for e in last.values()
-            if e.get("code") not in (0, None) and now - entry_end(e) < FAILURE_MAX_AGE_S]
 
 
 def last_backup() -> float | None:

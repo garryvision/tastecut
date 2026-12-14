@@ -7,6 +7,12 @@ offset in its rush, so the model's local times can be put back on the rush timel
 Sources are only read. Existing chunks are kept (the work is cached).
 
     python3 -I tools/rush_proxy.py "~/Movies/Rushes/2026/04/04_27" --day 2026-04-27
+    python3 -I tools/rush_proxy.py "/Volumes/.../01_RAW/2025/ASIE DERUSH ALAN" --day "2025-ASIE DERUSH ALAN" --tout
+
+--tout (14 December 2026, the 2025 folders: iPhone .MOV, DaVinci exports, one sub-folder per session) takes every video
+the rush map counts (carte_rushs.rushes: .mp4 and .mov, up to two sub-folders down) and applies the D-Log M LUT only to
+DJI_*.MP4 files. A file in a sub-folder gets its path as rush id (« 27-08-25-rush-IMG_1791 »), a file at the root its
+name, as without --tout.
 """
 
 from __future__ import annotations
@@ -16,7 +22,11 @@ import json
 import logging
 import re
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I ignores the script's own folder
+from carte_rushs import rushes as all_videos  # noqa: E402
 
 logger = logging.getLogger("rush_proxy")
 
@@ -53,6 +63,20 @@ def encode_chunk(src: Path, dst: Path, start: float, length: float, dlogm: bool)
            "-vf", ",".join(filters), "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{VIDEO_KBPS}k",
            "-c:a", "aac", "-ac", "1", "-b:a", f"{AUDIO_KBPS}k", "-movflags", "+faststart", str(dst)]
     subprocess.run(cmd, check=True)
+
+
+def path_id(path: Path, folder: Path) -> str:
+    """--tout: the rush id of a file in a sub-folder is its relative path, without spaces or slashes."""
+    parts = path.relative_to(folder).with_suffix("").parts
+    return rush_id(path) if len(parts) == 1 else re.sub(r"[^A-Za-z0-9_-]+", "-", "-".join(parts)).strip("-")
+
+
+def select(folder: Path, every: bool) -> tuple[list[Path], dict[Path, str]]:
+    if not every:
+        found = sorted(p for p in folder.iterdir() if p.suffix.lower() == ".mp4" and not p.name.startswith("._"))
+        return found, unique_ids(found)
+    found = all_videos(folder)
+    return found, {p: path_id(p, folder) for p in found}
 
 
 def unique_ids(rushes: list[Path]) -> dict[Path, str]:
@@ -95,19 +119,19 @@ def main() -> None:
     parser.add_argument("day_dir", type=Path, help="dossier de rushs d'une journée")
     parser.add_argument("--day", required=True, help="journée, ex. 2026-04-27")
     parser.add_argument("--no-dlogm", action="store_true", help="rushs déjà en Rec.709")
+    parser.add_argument("--tout", action="store_true", help="toutes les vidéos, .mov et sous-dossiers compris")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if not args.day_dir.is_dir():
         raise SystemExit(f"dossier introuvable : {args.day_dir}")
     out_dir = ROOT / "derush" / args.day / "proxies"
     out_dir.mkdir(parents=True, exist_ok=True)
-    rushes = sorted(p for p in args.day_dir.iterdir()
-                    if p.suffix.lower() == ".mp4" and not p.name.startswith("._"))
-    ids = unique_ids(rushes)
+    rushes, ids = select(args.day_dir, args.tout)
     manifest = []
     for src in rushes:
         logger.info(f"{src.name} -> {ids[src]}")
-        manifest.extend(proxy_rush(src, ids[src], out_dir, dlogm=not args.no_dlogm))
+        dlogm = not args.no_dlogm and (not args.tout or src.name.upper().startswith("DJI_") and src.suffix.lower() == ".mp4")
+        manifest.extend(proxy_rush(src, ids[src], out_dir, dlogm))
     manifest_path = out_dir.parent / "proxies.json"
     with manifest_path.open("w", encoding="utf-8") as handle:
         json.dump(manifest, handle, ensure_ascii=False, indent=1)

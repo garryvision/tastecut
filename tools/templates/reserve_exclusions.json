@@ -1,0 +1,7 @@
+{
+  "_lisezmoi": "What the views reserve (tools/reserve_vues.py) and the hook sentences (tools/phrases_accroche.py) never propose (whole days, ranges, mots_exclus) or flag (mots_signales). A day: {\"jour\": \"YYYY-MM-DD\", \"raison\": \"...\"}. A range: {\"jour\": \"YYYY-MM-DD\", \"rushs\": [\"0047\", \"0094\"], \"raison\": \"...\"}, first and last rush included. A pattern: a regular expression searched, in lower case, in the action, the speech and the justification of a moment.",
+  "jours": [],
+  "plages": [],
+  "mots_exclus": [],
+  "mots_signales": []
+}

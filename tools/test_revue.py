@@ -7,6 +7,7 @@ follows, and retours.py reads the remark back with its version (so the version l
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import tempfile
 import unittest
@@ -64,6 +65,23 @@ class ReviewTest(unittest.TestCase):
         self.assertIn("refus: v01 technique,moment-mort; v02 technique", text, "une version notée deux fois garde la dernière cause")
         families = {r["version"]: (r["familles"], r["classement"]) for r in remarks_of(self.review)}
         self.assertEqual(families["v01"], (["technique", "moment-mort"], "verdict"), "la cause notée remplace les mots-clés")
+
+    def test_waiting_json_is_the_waiting_list_without_judged_versions(self) -> None:
+        other = revue.ROOT / "edits/2026-12-13-autre"
+        other.mkdir(parents=True)
+        listed = [{"nom": "essai", "dossier": str(self.folder), "version": "v01", "ts": 2.0},
+                  {"nom": "autre", "dossier": str(other), "version": "v02", "ts": 1.0}]
+        saved = revue.to_review
+        revue.to_review = lambda: [dict(item) for item in listed]
+        try:
+            self.file("v01", "valide", "c'est bon")
+            before = self.review.read_text(encoding="utf-8")
+            payload = json.loads(revue.waiting_json())
+            self.assertEqual(payload, revue.waiting())
+            self.assertEqual([(i["nom"], i["version"]) for i in payload], [("autre", "v02")], "v01 a déjà un retour")
+            self.assertEqual(self.review.read_text(encoding="utf-8"), before, "la sortie JSON n'écrit rien")
+        finally:
+            revue.to_review = saved
 
     def test_remark_is_read_back_with_its_version(self) -> None:
         self.file("v02", "refaire", "l'angle ne marche pas")

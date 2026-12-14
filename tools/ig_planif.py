@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Planifie des Reels d'essai, publiés à la date prévue par le Worker ig-planif, même Mac éteint.
-
-Seulement après le « publie » du créateur sur la version exacte et la date. Un Reel avec musique Instagram n'y passe pas.
+Seulement après le « publie » du créateur sur la version exacte et la date. Son de la bibliothèque et collaborateurs : options de ig_audio.py.
 
     /usr/bin/python3 -I tools/ig_planif.py ajouter FINAL-api.mp4 --caption-file DESCRIPTION.txt --date "2026-11-12 18:00" --titre "Écran gris"
     /usr/bin/python3 -I tools/ig_planif.py liste
     /usr/bin/python3 -I tools/ig_planif.py annuler CODE
     /usr/bin/python3 -I tools/ig_planif.py synchro   # rapatrie les résultats, annule ce qui a changé depuis la validation
-
+    /usr/bin/python3 -I tools/ig_planif.py montages [--json]   # essai → dossier edits/ (ig_planif_montages.py)
 Dates en heure de Paris. Les fichiers restent sur le dépôt R2 privé jusqu'à la publication.
 """
 from __future__ import annotations
@@ -29,6 +28,8 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I retire le dossier du script du chemin d'import
 
 from ig_publish import GRAPH_URL, MAX_CAPTION_LENGTH, PublishError, file_digest, read_token  # noqa: E402
+from ig_audio import AudioError, add_publish_options, options_fields  # noqa: E402
+from ig_planif_montages import command as montages_command, montage_folder, record_montage  # noqa: E402
 from ig_r2 import MAX_UPLOADS_PER_MONTH, MAX_VIDEO_BYTES, R2Error, call, presign, read_credentials, record_upload, uploads_this_month  # noqa: E402
 
 BUCKET = "reels-planifies"
@@ -158,10 +159,10 @@ def job_key(record: dict) -> str:
 
 
 def build_job(args: argparse.Namespace, video: Path, cover: Path | None, caption: str, moment: datetime, digest: str) -> dict:
-    code = digest[:CODE_LENGTH]
+    code = (hashlib.sha256(f"{digest}:{args.audio_id or ''}:{args.date}".encode()).hexdigest() if args.doublon else digest)[:CODE_LENGTH]
     return {
         "code": code, "titre": args.titre, "date_epoch": int(moment.timestamp()), "paris": f"{moment:%d/%m à %H:%M}", "etat": "planifie",
-        "caption": caption, "thumb_offset_ms": args.thumb_offset_ms,
+        "caption": caption, "thumb_offset_ms": args.thumb_offset_ms, **options_fields(args),
         "video_key": f"videos/{code}.mp4", "video_md5": md5(video),
         "cover_key": f"covers/{code}.jpg" if cover else None, "cover_md5": md5(cover) if cover else None,
     }
@@ -173,6 +174,7 @@ def add(args: argparse.Namespace) -> int:
     caption_file = Path(args.caption_file).resolve()
     caption = caption_file.read_text(encoding="utf-8").strip()
     cover = Path(args.cover).resolve() if args.cover else None
+    montage = montage_folder(args.montage) if args.montage else None  # refusé avant tout envoi
     if not caption or len(caption) > MAX_CAPTION_LENGTH:
         raise PublishError(f"description vide ou de plus de {MAX_CAPTION_LENGTH} caractères")
     if cover and (not cover.is_file() or cover.suffix.lower() not in {".jpg", ".jpeg"}):
@@ -182,7 +184,7 @@ def add(args: argparse.Namespace) -> int:
     check_token_lasts(moment)
     digest = file_digest(video)
     pending = [r for r in records() if r["suivi"] == "en_file" and (r["sha256"] == digest or r["source_video"] == str(video))]
-    if pending:
+    if pending and not args.doublon:  # --doublon : même vidéo voulue deux fois (ex. avec et sans son, 13/12/2026)
         raise PublishError(f"cette vidéo est déjà au planning ({pending[0]['code']}) : l'annuler d'abord")
     credentials = read_credentials()
     month = datetime.now(timezone.utc).strftime("%Y-%m")
@@ -195,7 +197,8 @@ def add(args: argparse.Namespace) -> int:
     request = urllib.request.Request(url("PUT", job_key(job), credentials), data=json.dumps(job, ensure_ascii=False).encode(), method="PUT")
     call(request, TIMEOUT_SECONDS)
     save_record({**job, "suivi": "en_file", "sha256": digest, "source_video": str(video), "source_caption": str(caption_file),
-                 "source_cover": str(cover) if cover else None, "cover_sha256": file_digest(cover) if cover else None})
+                 "source_cover": str(cover) if cover else None, "cover_sha256": file_digest(cover) if cover else None, "montage": montage})
+    record_montage(job["code"], montage)
     logger.info("Planifié : %s, le %s, en Reel d'essai. Code %s.", args.titre, job["paris"], job["code"])
     return 0
 
@@ -275,12 +278,18 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     new.add_argument("--titre", required=True)
     new.add_argument("--thumb-offset-ms", type=int, default=0)
     new.add_argument("--cover", help="couverture JPEG ; remplace --thumb-offset-ms")
+    add_publish_options(new)
+    new.add_argument("--doublon", action="store_true", help="autoriser une vidéo déjà au planning (variante voulue)")
+    new.add_argument("--montage", help="dossier edits/… dont vient la vidéo (relie l'essai à son montage)")
     new.set_defaults(handler=add)
     commands.add_parser("liste").set_defaults(handler=show)
     remove = commands.add_parser("annuler")
     remove.add_argument("code")
     remove.set_defaults(handler=cancel)
     commands.add_parser("synchro").set_defaults(handler=sync)
+    links = commands.add_parser("montages", help="relie les essais à leur montage, sans toucher aux fiches")
+    links.add_argument("--json", action="store_true", help="afficher le calcul sans rien écrire")
+    links.set_defaults(handler=lambda a: montages_command(records(), a.json))
     return parser.parse_args(argv)
 
 
@@ -289,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     try:
         return args.handler(args)
-    except (PublishError, R2Error, OSError, KeyError, urllib.error.URLError) as error:
+    except (PublishError, AudioError, R2Error, OSError, KeyError, urllib.error.URLError) as error:
         logger.error("Échec : %s", error)
         return 1
 

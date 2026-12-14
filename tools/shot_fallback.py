@@ -18,7 +18,8 @@ from pathlib import Path
 logger = logging.getLogger("shot_log")
 
 FALLBACK_MODEL = "google/gemini-3.8-flash"
-REFUSAL_MARKERS = ("data_inspection_failed", "inappropriate content", "content_filter")
+REFUSAL_MARKERS = ("data_inspection_failed", "inappropriate content", "content_filter",
+                   "fin_en_erreur")  # answer cut by the provider, finish_reason "error" (shot_log.watch_chunk)
 
 
 def is_refusal(error: Exception) -> bool:

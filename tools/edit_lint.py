@@ -31,6 +31,7 @@ REUSE_MIN_S = 0.2       # shared source time above which two shots show the same
 MAX_SILENT_S = 4.0      # no voice for longer: blocked (rules 14 and 17)
 MAX_WIDE_ACCELERATED_S = 1.5
 ACCELERATED = re.compile(r"-x\d+\.mp4$")
+SOUND_TAG = re.compile(r"^[*\[(].*[*\])][.,;:!?…]*$")  # Whisper's « *mimics* », « [musique] », « (rires) » (14 December 2026)
 STATIC_END_MAX_S = 2.5  # rule 12 : a still final shot stays short (about 2 s)
 REELS_BOTTOM_PX = 420   # portrait : caption and buttons of the Reels interface
 REELS_TOP_PX = 220
@@ -49,8 +50,12 @@ logger = logging.getLogger("edit_lint")
 
 
 def load_words(words_dir: Path, rush: str) -> list[dict]:
+    """Timed words of a rush, without Whisper's sound tags (« *mimics* », « [musique] »): no speech to caption or cut around."""
     path = words_dir / f"{rush}.json"
-    return correct_words(json.loads(path.read_text(encoding="utf-8"))["words"]) if path.exists() else []
+    if not path.exists():
+        return []
+    words = correct_words(json.loads(path.read_text(encoding="utf-8"))["words"])
+    return [w for w in words if not SOUND_TAG.match(w["text"].strip())]
 
 
 def check_cut(shot: dict, words: list[dict], out: list[tuple]) -> None:

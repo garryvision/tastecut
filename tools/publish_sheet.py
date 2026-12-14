@@ -18,6 +18,7 @@ import json
 import logging
 import re
 import subprocess
+import unicodedata
 from pathlib import Path
 
 START, END = "<!-- publier:debut -->", "<!-- publier:fin -->"
@@ -48,8 +49,13 @@ def thumbnail(src: Path, dest: Path, at: float | None) -> None:
                     "-vf", f"scale={THUMB_WIDTH}:-2", "-q:v", "4", str(dest)], check=True)
 
 
+def simple(text: str) -> str:
+    """Lower case without accents, so « 05 evening with a friend » finds « … the evening with a friend - IA »."""
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+
+
 def find_note(notes_dir: Path, sujet: str) -> Path | None:
-    return next((n for n in notes_dir.glob("*.md") if sujet in n.stem.lower().replace("é", "e")), None)
+    return next((n for n in notes_dir.glob("*.md") if simple(sujet) in simple(n.stem)), None)
 
 
 def video_lines(videos: list[Path], thumbs: Path, folder: str) -> tuple[list[str], list[str]]:

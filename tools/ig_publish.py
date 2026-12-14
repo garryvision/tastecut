@@ -11,6 +11,8 @@
     /usr/bin/python3 -I tools/ig_publish.py publish --code CODE
 
 Un conteneur non publié expire au bout de 24 h chez Meta et reste invisible.
+Son de la bibliothèque et collaborateurs (13 déc. 2026) : --audio-id (tools/ig_audio.py tendances ou chercher),
+--audio-volume, --video-volume, --collaborateur (3 au plus, chacun doit accepter). Avec un son, pas d'aperçu chez Meta.
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ from typing import Iterator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I retire le dossier du script du chemin d'import
 
+from ig_audio import AudioError, add_publish_options, options_fields  # noqa: E402
 from ig_r2 import R2Error, temporary_url  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -157,6 +160,7 @@ def prepare(args: argparse.Namespace) -> int:
     token = read_token()
     digest = file_digest(video)
     fields = {"media_type": "REELS", "caption": caption, "thumb_offset": str(args.thumb_offset_ms)}
+    fields.update(options_fields(args))
     if args.followers:
         fields["upload_type"] = "resumable"
         container = graph_post(f"{IG_USER_ID}/media", token, fields)
@@ -183,6 +187,8 @@ def prepare(args: argparse.Namespace) -> int:
         "couverture": str(cover) if cover else None,
         "couverture_sha256": file_digest(cover) if cover else None,
         "essai": not args.followers,
+        "son": fields.get("audio_configuration"),
+        "collaborateurs": fields.get("collaborators"),
         "envoi": "resumable" if args.followers else "video_url",
         "prepare_le": datetime.now().isoformat(timespec="minutes"),
         "etat": state,
@@ -244,6 +250,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     prep.add_argument("--thumb-offset-ms", type=int, default=0)
     prep.add_argument("--cover", help="couverture JPEG (Reel d'essai) ; remplace --thumb-offset-ms")
     prep.add_argument("--followers", action="store_true", help="post normal au lieu d'un Reel d'essai")
+    add_publish_options(prep)
     prep.set_defaults(handler=prepare)
     pub = commands.add_parser("publish", help="publier un conteneur préparé")
     pub.add_argument("--code", required=True)
@@ -259,7 +266,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     try:
         return args.handler(args)
-    except (PublishError, R2Error, OSError, KeyError) as error:
+    except (PublishError, AudioError, R2Error, OSError, KeyError) as error:
         logger.error("Échec : %s", error)
         return 1
 

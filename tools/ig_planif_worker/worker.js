@@ -82,6 +82,8 @@ async function start(env, key, job) {
   const fields = { media_type: "REELS", caption: job.caption, trial_params: TRIAL_PARAMS, video_url: await presignedGet(job.video_key, env) };
   if (job.cover_key) fields.cover_url = await presignedGet(job.cover_key, env);
   else fields.thumb_offset = String(job.thumb_offset_ms);
+  if (job.audio_configuration) fields.audio_configuration = job.audio_configuration; // son de la bibliothèque (13/12/2026)
+  if (job.collaborators) fields.collaborators = job.collaborators;
   const container = await graph(`${IG_USER_ID}/media`, env.IG_TOKEN, { method: "POST", body: new URLSearchParams(fields) });
   Object.assign(job, { etat: "envoye", container_id: container.id, envoye_le: Date.now() });
   await save(env, key, job);

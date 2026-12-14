@@ -4,19 +4,26 @@
 Reads derush/<day>/proxies.json (rush_proxy.py), sends each chunk to one OpenRouter model and
 writes derush/<day>/shotlog-<model>.json: moments on the rush timeline (offset added), with
 action, words, sharpness, 9:16, interest and hook. Every answer is cached per chunk, model and
-prompt version, so a chunk is never paid twice. The key is read from OPENROUTER_API_KEY only.
+prompt version, so a chunk is never paid twice. The key is read from the Keychain (service
+openrouter-api-key, account $TASTECUT_KEYCHAIN_ACCOUNT, default tastecut), else from OPENROUTER_API_KEY.
+
+--transcription (13 December 2026) is for a model that sees but does not hear: the local Whisper words of the chunk
+(derush/<day>/words, tools/transcribe_proxies.py) are given with the video, timed from the chunk's start.
 
     python3 -I tools/shot_log.py --day 2026-04-27 --model google/gemini-3.8-flash
+    python3 -I tools/shot_log.py --day 2026-04-27 --model qwen/qwen4-35b-a3b --transcription --limit 1
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import http.client
 import json
 import logging
 import os
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -37,6 +44,11 @@ TIMEOUT_S = 600
 RETRIES = 5
 RETRY_WAIT_S = 20
 WORKERS = 4
+MIN_CHUNK_S = 2.0     # shorter rush tails are refused as "too short" by Alibaba (14 December 2026) and hold nothing
+KEY_SERVICE, KEY_ACCOUNT = "openrouter-api-key", __import__("os").environ.get("TASTECUT_KEYCHAIN_ACCOUNT", "tastecut")
+PHRASE_GAP_S = 1.0   # a silence this long starts a new line of the transcript
+TRANSCRIPT_NOTE = ("\n\nTu vois la vidéo sans entendre le son. Voici la transcription de sa parole (Whisper, temps en "
+                   "secondes depuis le début de cette vidéo) ; recopie-la dans \"speech\" pour les moments concernés :\n")
 RETRYABLE = {408, 429, 500, 502, 503, 504}
 FIELDS = ("start", "end", "action", "speech", "subject", "sharpness", "vertical_ok",
           "interest", "hook", "formats", "why")
@@ -46,14 +58,23 @@ def model_slug(model: str) -> str:
     return re.sub(r"[^a-z0-9.]+", "-", model.lower()).strip("-")
 
 
+PROVIDER: str | None = None   # --fournisseur: one OpenRouter provider (the cheapest may serve a 4-bit model)
+NO_REASONING = False          # --sans-reflexion: the model answers without thinking first (faster, cheaper)
+
+
 def request_body(model: str, chunk_path: Path, prompt: str, processing: str | None = None) -> dict:
     data = base64.b64encode(chunk_path.read_bytes()).decode("ascii")
     content = [{"type": "text", "text": prompt},
                {"type": "video_url", "video_url": {"url": f"data:video/mp4;base64,{data}"}}]
     if processing:  # Gemini only: "static" samples at a fixed rate, "agentic" navigates the timeline
         content[1]["processing"] = processing
-    return {"model": model, "messages": [{"role": "user", "content": content}],
+    body = {"model": model, "messages": [{"role": "user", "content": content}],
             "response_format": {"type": "json_object"}, "usage": {"include": True}}
+    if PROVIDER:
+        body["provider"] = {"order": [PROVIDER], "allow_fallbacks": False}
+    if NO_REASONING:
+        body["reasoning"] = {"enabled": False}
+    return body
 
 
 def post(body: dict, key: str) -> dict:
@@ -66,11 +87,15 @@ def post(body: dict, key: str) -> dict:
             with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
                 return json.loads(resp.read())
         except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:300]
+            try:
+                detail = e.read().decode("utf-8", "replace")[:300]
+            except (OSError, ValueError, http.client.HTTPException):  # body cut short by the server
+                detail = e.reason
             if e.code not in RETRYABLE or attempt == RETRIES:
                 raise RuntimeError(f"HTTP {e.code} : {detail}") from e
             logger.warning(f"HTTP {e.code}, nouvel essai dans {RETRY_WAIT_S * attempt} s")
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
+            # URLError, timeout, connection reset or body cut short while reading, empty body (14 December 2026)
             if attempt == RETRIES:
                 raise RuntimeError(f"réseau : {e}") from e
             logger.warning(f"réseau ({e}), nouvel essai")
@@ -102,7 +127,11 @@ def watch_chunk(chunk: dict, model: str, prompt: str, key: str, cache_dir: Path,
     proxy = ROOT / "derush" / chunk["day"] / "proxies" / chunk["chunk"]
     started = time.monotonic()
     answer = post(request_body(model, proxy, prompt, processing), key)
-    text = answer["choices"][0]["message"].get("content") or ""
+    choice = answer["choices"][0]
+    if choice.get("finish_reason") == "error":
+        # Alibaba cuts some chunks mid-answer at no cost (14 December 2026): rescued like a filter refusal
+        raise RuntimeError(f"fin_en_erreur chez le fournisseur ({choice.get('native_finish_reason')})")
+    text = choice["message"].get("content") or ""
     record = {"chunk": chunk["chunk"], "model": answer.get("model", model),
               "seconds": round(time.monotonic() - started, 1), "usage": answer.get("usage", {}),
               "moments": parse_moments(text), "raw": text}
@@ -123,19 +152,53 @@ def to_rush_timeline(chunk: dict, record: dict) -> list[dict]:
     return out
 
 
-def run_day(day: str, model: str, limit: int | None, processing: str | None = None) -> Path:
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+def read_key() -> str:
+    found = subprocess.run(["security", "find-generic-password", "-a", KEY_ACCOUNT, "-s", KEY_SERVICE, "-w"],
+                           capture_output=True, text=True, check=False)
+    key = found.stdout.strip() if found.returncode == 0 else os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not key:
-        raise SystemExit("OPENROUTER_API_KEY absente de l'environnement")
+        raise SystemExit(f"clé OpenRouter absente : security add-generic-password -a {KEY_ACCOUNT} -s {KEY_SERVICE} -w")
+    return key
+
+
+def chunk_transcript(chunk: dict) -> str:
+    """Whisper words of the chunk's rush that fall inside it, in lines split at silences, timed from its start."""
+    words_dir = ROOT / "derush" / chunk["day"] / "words"
+    path = next((p for p in (words_dir / f"{chunk['rush']}.json", words_dir / f"{chunk['day']}-{chunk['rush']}.json")
+                 if p.exists()), None)
+    if not path:
+        return ""
+    words = [w for w in json.loads(path.read_text(encoding="utf-8"))["words"]
+             if chunk["offset"] <= w["start"] < chunk["offset"] + chunk["duration"]]
+    lines, current = [], []
+    for w in words:
+        if current and w["start"] - current[-1]["end"] > PHRASE_GAP_S:
+            lines.append(current)
+            current = []
+        current.append(w)
+    lines += [current] if current else []
+    return "\n".join(f"[{l[0]['start'] - chunk['offset']:.1f}-{l[-1]['end'] - chunk['offset']:.1f}] "
+                     + " ".join(w["text"] for w in l) for l in lines)
+
+
+def run_day(day: str, model: str, limit: int | None, processing: str | None = None, transcript: bool = False,
+            workers: int | None = None) -> Path:
+    key = read_key()
     with (ROOT / "derush" / day / "proxies.json").open(encoding="utf-8") as handle:
         chunks = [{**c, "day": day} for c in json.load(handle)][:limit]
+    skipped = [c["chunk"] for c in chunks if c["duration"] < MIN_CHUNK_S]
+    if skipped:
+        logger.info(f"morceaux de moins de {MIN_CHUNK_S} s sautés : {', '.join(skipped)}")
+    chunks = [c for c in chunks if c["duration"] >= MIN_CHUNK_S]
     prompt = PROMPT_PATH.read_text(encoding="utf-8")
-    variant = f"{model_slug(model)}{'-' + processing if processing else ''}"
+    variant = f"{model_slug(model)}{'-' + processing if processing else ''}{'-transcription' if transcript else ''}{'-sans-reflexion' if NO_REASONING else ''}"
     cache_dir = ROOT / "derush" / day / "cache" / f"{variant}-{PROMPT_VERSION}"
     cache_dir.mkdir(parents=True, exist_ok=True)
     moments, cost, failures = [], 0.0, []
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        futures = {pool.submit(watch_chunk, c, model, prompt, key, cache_dir, processing): c for c in chunks}
+    with ThreadPoolExecutor(max_workers=workers or WORKERS) as pool:
+        futures = {pool.submit(watch_chunk, c, model, prompt + (TRANSCRIPT_NOTE + (chunk_transcript(c) or "(aucune parole)")
+                                                                  if transcript else ""), key, cache_dir, processing): c
+                   for c in chunks}
         for future, chunk in futures.items():
             try:
                 record = future.result()
@@ -165,9 +228,15 @@ def main() -> None:
     parser.add_argument("--model", required=True, help="identifiant OpenRouter")
     parser.add_argument("--limit", type=int, help="ne traiter que les N premiers morceaux (essai)")
     parser.add_argument("--processing", choices=("static", "agentic"), help="mode vidéo de Gemini")
+    parser.add_argument("--transcription", action="store_true", help="donner la transcription Whisper (modèle sans son)")
+    parser.add_argument("--fournisseur", help="un seul fournisseur OpenRouter, par exemple Alibaba")
+    parser.add_argument("--sans-reflexion", action="store_true", help="désactiver la réflexion du modèle")
+    parser.add_argument("--paralleles", type=int, help=f"appels en même temps (défaut {WORKERS})")
     args = parser.parse_args()
+    global PROVIDER, NO_REASONING
+    PROVIDER, NO_REASONING = args.fournisseur, args.sans_reflexion
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    run_day(args.day, args.model, args.limit, args.processing)
+    run_day(args.day, args.model, args.limit, args.processing, args.transcription, args.paralleles)
 
 
 if __name__ == "__main__":

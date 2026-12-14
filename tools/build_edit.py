@@ -111,7 +111,9 @@ def shot_tag(shot: dict, grade: str) -> str:
     rate = shot.get("rate", 1)
     sound = 'data-has-audio="true"' if shot.get("audio", True) else "muted"
     extra = f' data-playback-rate="{rate:g}"' if rate != 1 and "ramp" not in shot else ""
-    extra += mix_attrs(shot)
+    # HyperFrames 0.10.39 renders a clip starting at 0 s with data-fade-in silent for its whole duration
+    # (measured on 14 December 2026: two December montages, -70 LUFS on their first shot)
+    extra += mix_attrs({k: v for k, v in shot.items() if not (k == "fade_in" and shot.get("start", 0) <= 0)})
     styles: list[str] = []
     if "crop_x" in shot:  # 9:16 window over a 16:9 select: centre of the window, 0 = left edge, 1 = right edge
         position = (shot["crop_x"] - PORTRAIT_WINDOW / 2) / (1 - PORTRAIT_WINDOW) * 100

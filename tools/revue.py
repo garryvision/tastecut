@@ -7,12 +7,15 @@ editing discussion files each remark in the right REVIEW.md with one of three ve
 the « temps de revue par Reel » of the roadmap, which was never measured.
 
     python3 -I tools/revue.py liste                       # versions waiting for the creator
+    python3 -I tools/revue.py attente --json              # the same list as JSON, read only (dashboard, page Revue)
     python3 -I tools/revue.py debut                       # start the clock, open the first version in the app
     python3 -I tools/revue.py suivante                    # open the next version of the session
     python3 -I tools/revue.py retour <montage> --version v02 --verdict valide|correction|refaire \\
         --texte "<ses mots exacts>" [--moment 12.5] [--correction "<ce qu'on fait>"] [--cause technique moment-mort]
     python3 -I tools/revue.py fin                         # stop the clock, minutes per Reel, registry rewritten
     python3 -I tools/revue.py transcrire <memo.m4a>       # local whisper (large-v3-turbo), French
+    python3 -I tools/revue.py sujet <dossier> <sujet>     # sujet: of a REVIEW.md, groups a Reel's declinations
+    python3 -I tools/revue.py sujets --json [--appliquer]  # subjects of every montage (sujets.py, step 10 B)
 
 Verdicts: valide (postable as it is: statut validé, valide_le), correction (a small change, same angle), refaire
 (the angle or the shots go back to orchestration). A v01 verdict also fills v01_postable: oui for valide, non otherwise,
@@ -42,6 +45,7 @@ sys.path.insert(0, str(TOOLS))
 from barre_menus_infos import to_review  # noqa: E402
 from ecriture_partagee import locked_edit, replace_once  # noqa: E402
 from retours import CAUSES, add_refusal, remarks_of  # noqa: E402
+import sujets  # noqa: E402
 
 SESSIONS = ROOT / "review/revues"
 JOURNAL = SESSIONS / "journal.jsonl"
@@ -111,8 +115,21 @@ def file_remark(text: str, row: str, today: datetime) -> str:
     return "\n".join(lines[: at + 1] + [row] + lines[at + 1:])
 
 
+def find_montage(name: str) -> Path | None:
+    """The edit folder named `name`, or ending with it, before any folder that only contains it.
+
+    14 December 2026: « reveal-scotch-retrait » matched « reveal-scotch-retrait-vertical » first and the creator's
+    verdict on the 16:9 went into the validated 9:16."""
+    found = sorted(p for p in (ROOT / "edits").glob(f"*{name}*") if (p / "REVIEW.md").exists())
+    for match in (lambda p: p.name == name, lambda p: p.name.endswith(f"-{name}"), lambda p: True):
+        hit = next((p for p in found if match(p)), None)
+        if hit is not None:
+            return hit
+    return None
+
+
 def record(args: argparse.Namespace) -> None:
-    folder = next((p for p in (ROOT / "edits").glob(f"*{args.montage}*") if (p / "REVIEW.md").exists()), None)
+    folder = find_montage(args.montage)
     if folder is None:
         raise SystemExit(f"montage introuvable : {args.montage}")
     today, clean = datetime.now(), lambda s: (s or "").replace("|", "/").replace("\n", " ")
@@ -214,6 +231,22 @@ def transcribe(audio: Path) -> None:
     logger.info(out.strip())
 
 
+def waiting_json() -> str:
+    """The waiting list as JSON (nom, dossier, version, ts), read only: a dashboard « À revoir » block reads it
+    instead of copying the logic (14 December 2026)."""
+    return json.dumps(waiting(), ensure_ascii=False)
+
+
+def set_subject(folder: Path, subject: str) -> bool:
+    """Set `sujet:` in the REVIEW.md front matter with set_field, under its lock (step 10 B of a dashboard)."""
+    subject = sujets.check_subject(subject)
+    if sujets.front_matter(folder / "REVIEW.md") is None:
+        raise SystemExit(f"{folder.name} : REVIEW.md sans en-tête, sujet non posé")
+    changed = locked_edit(folder / "REVIEW.md", lambda text: set_field(text, "sujet", subject))
+    logger.info(f"{folder.name} : sujet {subject}{'' if changed else ' (déjà posé)'}")
+    return changed
+
+
 def show(items: list[dict]) -> None:
     for item in items:
         logger.info(f"  {item['nom']} {item['version']} (rendue le {datetime.fromtimestamp(item['ts']):%d/%m à %H:%M})")
@@ -226,6 +259,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("liste", "debut", "suivante", "fin"):
         sub.add_parser(name)
+    sub.add_parser("attente").add_argument("--json", action="store_true", help="la liste en JSON, sans rien écrire")
     ret = sub.add_parser("retour")
     ret.add_argument("montage", help="nom ou partie du nom du dossier edits/")
     ret.add_argument("--version", required=True, help="v01, v02…")
@@ -236,12 +270,21 @@ def main() -> int:
     ret.add_argument("--postable", choices=("oui", "non"), help="v01 : postable malgré une petite correction")
     ret.add_argument("--cause", nargs="+", choices=list(CAUSES), help="pourquoi la version est refusée (obligatoire hors valide)")
     sub.add_parser("transcrire").add_argument("audio", type=Path)
+    subject = sub.add_parser("sujet")
+    subject.add_argument("dossier", help="nom exact du dossier edits/")
+    subject.add_argument("sujet", help="ex. 2026-07-03-savon-superstitieux")
+    subjects = sub.add_parser("sujets")
+    subjects.add_argument("--json", action="store_true", help="en JSON (sans --appliquer : rien n'est écrit)")
+    subjects.add_argument("--appliquer", action="store_true", help="poser le sujet proposé dans les REVIEW.md propres")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     if args.command == "retour" and args.verdict != "valide" and not args.cause:
         parser.error(f"--cause est obligatoire pour un verdict {args.verdict} : {', '.join(CAUSES)}")
-    actions = {"liste": lambda: show(waiting()), "debut": start, "suivante": next_version, "fin": finish,
-               "retour": lambda: record(args), "transcrire": lambda: transcribe(args.audio)}
+    actions = {"liste": lambda: show(waiting()), "debut": start,
+               "attente": lambda: print(waiting_json()) if args.json else show(waiting()), "suivante": next_version, "fin": finish,
+               "retour": lambda: record(args), "transcrire": lambda: transcribe(args.audio),
+               "sujet": lambda: set_subject(sujets.montage_dir(ROOT, args.dossier), args.sujet),
+               "sujets": lambda: sujets.show(sujets.report(ROOT, args.appliquer, set_subject), args.json)}
     actions[args.command]()
     return 0
 
